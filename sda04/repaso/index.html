@@ -34,19 +34,53 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 <style>
 header h1{font-size:clamp(28px,6vw,42px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
 header p{margin:0 0 16px;color:var(--soft);max-width:62ch}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:9px 15px;min-height:44px;font-size:15px}
-.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
-.chip small{opacity:.75;margin-left:4px}.chip small.ap{margin:0 2px 0 0;font-weight:700}
-.arranque{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:-4px 0 18px}#go{margin-left:0}.todas{display:flex;gap:8px;margin-bottom:10px}.btn.mini{min-height:44px;padding:8px 14px;font-size:15px}.mix{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;font-size:15px}.mix input{width:22px;height:22px;accent-color:var(--blue)}#go:disabled{opacity:.45;cursor:default}#total{color:var(--soft);font-size:15px}
+/* Panel de temáticas: acordeón por apartados del tema (pensado para móvil) */
+.intro{display:flex;align-items:flex-start;gap:8px}
+.ayuda{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--blue);background:var(--card);color:var(--blue);font-weight:700;font-size:15px;line-height:1;padding:0}
+.todas{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:15px;color:var(--soft)}
+.lnk{background:none;border:0;padding:6px 2px;min-height:36px;color:var(--blue);font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.blq{background:var(--card);border:1.5px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden}
+.blq summary{list-style:none;display:flex;align-items:center;gap:10px;padding:4px 12px 4px 4px;min-height:48px;cursor:pointer;font:700 15px "Space Grotesk",system-ui,sans-serif;letter-spacing:.02em;text-transform:uppercase}
+.blq summary::-webkit-details-marker{display:none}
+.blq summary .tb{flex:1}
+.blq summary .cnt{font:400 14px "Atkinson Hyperlegible",sans-serif;color:var(--soft);text-transform:none}
+.blq summary::after{content:"▸";color:var(--soft);transition:transform .2s}
+.blq[open] summary::after{transform:rotate(90deg)}
+.blq[open] summary{border-bottom:1.5px dashed var(--line)}
+.cbx{flex:none;width:44px;height:44px;display:grid;place-items:center;background:none;border:0;padding:0}
+.cbx i,.fila i{width:22px;height:22px;border:2px solid var(--blue);border-radius:5px;display:grid;place-items:center;font-style:normal;font-size:15px;line-height:1;color:#fff}
+.cbx.si i,.fila[aria-pressed=true] i{background:var(--blue)}
+.cbx.si i::before,.fila[aria-pressed=true] i::before{content:"✓"}
+.cbx.medio i{background:color-mix(in srgb,var(--blue) 35%,var(--card))}
+.cbx.medio i::before{content:"–";color:var(--blue)}
+.fila{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:4px 12px 4px 15px;background:none;border:0;border-top:1px solid var(--grid);text-align:left;font-size:15px}
+.fila:first-of-type{border-top:0}
+.fila b{flex:none;font-family:"Space Grotesk",sans-serif;min-width:2.1em}
+.fila .nm{flex:1}
+.fila small{flex:none;color:var(--soft)}
+.arranque{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:10px 0 18px}#go{margin-left:0}.mix{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;font-size:15px}.mix input{width:22px;height:22px;accent-color:var(--blue)}#go:disabled{opacity:.45;cursor:default}#total{color:var(--soft);font-size:15px}
+#resumen{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding:8px 12px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;font-size:15px}
+#resumen[hidden]{display:none}
+#rtxt{flex:1;color:var(--soft)}#rtxt b{color:var(--ink)}
+#card,#panel{scroll-margin-top:84px}
+#dlg-ayuda{max-width:min(520px,92vw);border:1.5px solid var(--line);border-radius:14px;padding:20px;background:var(--card);color:var(--ink)}
+#dlg-ayuda::backdrop{background:rgba(20,33,61,.45)}
+#dlg-ayuda h2{margin:0 0 10px;font-size:22px}
+#dlg-ayuda p{margin:0 0 16px}
 .vacio{padding:26px 18px;color:var(--soft)}
 </style>
-<header>
-  <p>Marca las temáticas que quieres repasar: sus preguntas se añaden al montón. Son preguntas como las de Plickers. Todas se pueden hacer de cabeza. Primero tacha la opción que se descarta enseguida, luego la que cae sabiendo el concepto, y piensa bien entre las dos que quedan. Si dudas, pide la pista de lectura.</p>
-  <div class="todas"><button class="btn mini" id="all">Todas</button><button class="btn mini" id="none">Ninguna</button></div>
-  <div class="chips" id="filtros" role="group" aria-label="Temáticas"></div>
+<header id="panel">
+ <div id="abierto">
+  <p class="intro"><span>Marca las temáticas que quieres repasar: sus preguntas se añaden al montón.</span><button class="ayuda" id="ayuda" aria-label="Cómo repasar" title="Cómo repasar">?</button></p>
+  <div class="todas"><button class="lnk" id="all">Todas</button>·<button class="lnk" id="none">Ninguna</button></div>
+  <div id="filtros" role="group" aria-label="Temáticas"></div>
   <div class="arranque"><button class="btn pri" id="go">Empezar</button><label class="mix"><input type="checkbox" id="mix"> Mezclar las preguntas</label><span id="total"></span></div>
+ </div>
+ <div id="resumen" hidden><span id="rtxt"></span><button class="lnk" id="cambiar">Cambiar</button></div>
 </header>
+<dialog id="dlg-ayuda" aria-labelledby="dlg-tit"><h2 id="dlg-tit">Cómo repasar</h2>
+<p>Marca las temáticas que quieres repasar: sus preguntas se añaden al montón. Son preguntas como las de Plickers. Todas se pueden hacer de cabeza. Primero tacha la opción que se descarta enseguida, luego la que cae sabiendo el concepto, y piensa bien entre las dos que quedan. Si dudas, pide la pista de lectura.</p>
+<button class="btn pri" id="cerrar-ayuda">Entendido</button></dialog>
 
 <style>
 .card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;box-shadow:0 10px 30px -18px rgba(20,33,61,.45);overflow:hidden}
@@ -102,6 +136,10 @@ header p{margin:0 0 16px;color:var(--soft);max-width:62ch}
 <script>
 {
 const R={facil:'Descarte rápido',media:'Cae sabiendo el concepto',fina:'La duda fina',ok:'Correcta'};
+// Apartados del tema (separadores del panel) y nombres cortos para las filas del panel
+const B={'1':'Vectores en el plano','2':'Producto escalar'};
+const C={'1.1':'Fijo, libre y opuesto','1.2':'Coordenadas','1.3':'Operaciones con vectores','1.4':'Combinación lineal y bases','2.1':'Definición y signo','2.2':'Con coordenadas','2.3':'Módulo, ángulo y perpendiculares','2.4':'Proyección'};
+let ABIERTO={'1':true};   // bloques desplegados
 const S={'1.1':'Vector fijo, vector libre y vector opuesto','1.2':'Coordenadas: extremo menos origen','1.3':'Sumar, restar y multiplicar por un número','1.4':'Combinación lineal y bases','2.1':'Producto escalar: definición y signo','2.2':'Producto escalar con coordenadas','2.3':'Módulo, ángulo y vectores perpendiculares','2.4':'Proyección de un vector sobre otro'};
 // Enunciado: {{...}} marca las palabras clave que resalta la pista de lectura.
 const Q=[
@@ -386,10 +424,20 @@ const mezcla=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Ma
 const tex=el=>{try{renderMathInElement(el,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false})}catch(e){}};
 
 function filtros(){
-  $('filtros').innerHTML=Object.entries(S).map(([k,n])=>{const c=Q.filter(q=>q.s===k).length;return c?`<button class="chip" data-f="${k}" aria-pressed="${sel.has(k)}"><small class="ap">${k}</small> ${n}<small>(${c})</small></button>`:''}).join('');
+  const conP=Object.keys(S).filter(k=>Q.some(q=>q.s===k));
+  $('filtros').innerHTML=Object.entries(B).map(([b,nb])=>{
+    const ks=conP.filter(k=>k.split('.')[0]===b);if(!ks.length)return'';
+    const n=ks.filter(k=>sel.has(k)).length,est=n===ks.length?'si':n?'medio':'no';
+    return `<details class="blq" data-b="${b}"${ABIERTO[b]?' open':''}><summary><button class="cbx ${est}" data-bq="${b}" aria-label="Marcar o desmarcar todo el apartado ${b}"><i></i></button><span class="tb">${b}. ${nb}</span><span class="cnt">${n}/${ks.length}</span></summary>`+
+      ks.map(k=>`<button class="fila" data-f="${k}" aria-pressed="${sel.has(k)}" title="${S[k]}"><i></i><b>${k}</b><span class="nm">${C[k]||S[k]}</span><small>${Q.filter(q=>q.s===k).length}</small></button>`).join('')+'</details>';
+  }).join('');
   const n=actuales().length;
-  $('total').textContent=n?`${n} pregunta${n>1?'s':''} en el montón`:'Marca al menos una temática';
+  $('total').textContent=n?`${n} pregunta${n>1?'s':''}`:'Marca al menos una temática';
   $('go').disabled=!n;
+}
+function plegar(si){ // al empezar, el panel se reduce a una línea para que la pregunta quede a la vista
+  $('abierto').hidden=si;$('resumen').hidden=!si;
+  if(si){const ks=[...sel].sort();$('rtxt').innerHTML=`Repasando: <b>${ks.join(', ')}</b> · ${actuales().length} preguntas`}
 }
 function empezar(qs,rep){
   repite=!!rep; // «Repetir las falladas» no cuenta en el registro (solo el primer intento)
@@ -441,9 +489,15 @@ const actuales=()=>Q.filter(q=>sel.has(q.s));
 
 document.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.bq){e.preventDefault(); // marca o desmarca todo el apartado (sin plegar/desplegar)
+    const b=t.dataset.bq,ks=Object.keys(S).filter(k=>k.split('.')[0]===b&&Q.some(q=>q.s===k)),todas=ks.every(k=>sel.has(k));
+    ks.forEach(k=>todas?sel.delete(k):sel.add(k));filtros();return}
   if(t.dataset.f){sel.has(t.dataset.f)?sel.delete(t.dataset.f):sel.add(t.dataset.f);filtros();return}
+  if(t.id==='ayuda'){$('dlg-ayuda').showModal();return}
+  if(t.id==='cerrar-ayuda'){$('dlg-ayuda').close();return}
+  if(t.id==='cambiar'){plegar(false);$('panel').scrollIntoView({behavior:'smooth',block:'start'});return}
   if(t.id==='all'||t.id==='none'){sel=new Set(t.id==='all'?Object.keys(S).filter(k=>Q.some(q=>q.s===k)):[]);filtros();return}
-  if(t.id==='go'){empezar(actuales());$('card').scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(t.id==='go'){empezar(actuales());plegar(true);$('panel').scrollIntoView({behavior:'smooth',block:'start'});return}
   if(t.dataset.x!==undefined&&!resp){t.closest('.opt').classList.toggle('tach');return}
   if(t.classList.contains('go')){responde(+t.dataset.k);return}
   if(t.id==='pista'){$('q').classList.toggle('lee');return}
@@ -451,6 +505,7 @@ document.addEventListener('click',e=>{
   if(t.id==='refallos'){empezar(fallos,true);return}
   if(t.id==='otra'){empezar(actuales());return}
 });
+document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('blq'))ABIERTO[d.dataset.b]=d.open},true);
 document.addEventListener('keydown',e=>{
   if(e.target.tagName==='INPUT')return;
   const n='abcd'.indexOf(e.key.toLowerCase());
