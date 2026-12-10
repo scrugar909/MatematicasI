@@ -1,0 +1,20 @@
+/* ===== CABECERA FIJA COMÚN · Web de Matemáticas I =====
+   Estructura en cada página:
+   <div id="cab"><div class="cab-in">
+     <a class="cab-logo" href="(portada)"><img src="(…)img/ies.png" alt="IES Fuente de la Peña"></a>
+     <div class="cab-txt"><div class="cab-ruta">(migas o subtítulo)</div><div class="cab-tit">(título de la página)</div></div>
+     <div id="cab-usr"></div>   ← aquí escribe acceso.js «Hola, … · Salir»
+   </div></div> */
+#cab{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--card,#fff) 92%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-bottom:1.5px solid var(--line,#d4dceb);box-shadow:0 6px 18px -14px rgba(20,33,61,.45)}
+#cab .cab-in{max-width:760px;margin:0 auto;padding:8px max(4vw,14px);display:flex;align-items:center;gap:12px}
+#cab .cab-logo{flex:none;display:block;width:48px;height:48px}
+#cab .cab-logo img{width:100%;height:100%;display:block}
+#cab .cab-txt{flex:1;min-width:0}
+#cab .cab-ruta{font-size:14px;color:var(--soft,#53607a);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cab .cab-ruta a{color:var(--blue,#1f4fd1);text-decoration:none}
+#cab .cab-ruta a:hover{text-decoration:underline}
+#cab .cab-tit{font:700 clamp(19px,4.5vw,24px)/1.15 "Space Grotesk",system-ui,sans-serif;color:var(--ink,#14213d);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cab-usr{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:3px;font-size:14px;color:var(--soft,#53607a);text-align:right}
+#cab-usr:empty{display:none}
+#cab-usr button{font:inherit;font-size:13px;padding:2px 10px;border-radius:8px;border:1px solid var(--line,#d4dceb);background:var(--card,#fff);color:inherit;cursor:pointer}
+@media (max-width:480px){#cab .cab-logo{width:40px;height:40px}#cab-usr .grp{display:none}}

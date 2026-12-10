@@ -24,11 +24,12 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .wrap{max-width:760px;margin:0 auto;padding:clamp(18px,4vw,40px) max(4vw,14px) 60px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script src="../../acceso.js"></script>
+<link rel="stylesheet" href="../../cabecera.css"><script src="../../acceso.js"></script>
 </head>
 <body>
+<div id="cab"><div class="cab-in"><a class="cab-logo" href="../../"><img src="../../img/ies.png" alt="IES Fuente de la Peña"></a><div class="cab-txt"><div class="cab-ruta"><a href="../../">Matemáticas I</a> › <a href="../">SdA 04 · Vectores y rectas</a></div><div class="cab-tit">Repaso</div></div><div id="cab-usr"></div></div></div>
+
 <div class="wrap">
-<div style="font-size:15px;margin-bottom:12px"><a href="../../" style="color:var(--blue)">Matemáticas I</a> › <a href="../" style="color:var(--blue)">SdA 04</a> › Repaso</div>
 
 <style>
 header h1{font-size:clamp(28px,6vw,42px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
@@ -41,7 +42,6 @@ header p{margin:0 0 16px;color:var(--soft);max-width:62ch}
 .vacio{padding:26px 18px;color:var(--soft)}
 </style>
 <header>
-  <h1>Repaso SdA 04</h1>
   <p>Marca las temáticas que quieres repasar: sus preguntas se añaden al montón. Son preguntas como las de Plickers. Todas se pueden hacer de cabeza. Primero tacha la opción que se descarta enseguida, luego la que cae sabiendo el concepto, y piensa bien entre las dos que quedan. Si dudas, pide la pista de lectura.</p>
   <div class="todas"><button class="btn mini" id="all">Todas</button><button class="btn mini" id="none">Ninguna</button></div>
   <div class="chips" id="filtros" role="group" aria-label="Temáticas"></div>
@@ -115,8 +115,8 @@ tip:'Un vector tiene tres elementos. ¿Cuántos tienen que coincidir?',o:[
 tip:'Fíjate en el orden de las letras: ¿cuál es ahora el origen y cuál el extremo?',o:[
 {t:String.raw`$\vec{BA}=-\vec{AB}$: mismo módulo y misma dirección, pero sentido contrario.`,r:'ok',e:String.raw`$\vec{BA}$ es el vector opuesto de $\vec{AB}$.`},
 {t:String.raw`$\vec{BA}=\vec{AB}$, porque une los mismos puntos.`,r:'fina',e:'Unen los mismos puntos, pero el orden importa: el sentido va del origen al extremo.'},
-{t:'Tiene módulo 5, pero otra dirección.',r:'media',e:'Los dos están sobre la misma recta: la dirección es la misma.'},
-{t:'Su módulo es −5.',r:'facil',e:'Un módulo nunca es negativo.'}]},
+{t:String.raw`$\vec{BA}$ tiene módulo 5, pero otra dirección.`,r:'media',e:'Los dos están sobre la misma recta: la dirección es la misma.'},
+{t:String.raw`El módulo de $\vec{BA}$ es −5.`,r:'facil',e:'Un módulo nunca es negativo.'}]},
 {s:'1.1',q:String.raw`En el videojuego de fútbol, ¿qué tipo de vector es {{la velocidad}} del balón?`,
 tip:'No te preguntan por la posición del balón, sino por su velocidad.',o:[
 {t:'Un vector libre: importan su módulo, su dirección y su sentido, no dónde se dibuje.',r:'ok',e:'El programa puede «trasladar» ese vector y colocarlo en cada nueva posición del balón.'},
@@ -131,15 +131,15 @@ tip:'Extremo menos origen. ¿Cuál es el origen de este vector?',o:[
 {t:'5',r:'facil',e:'5 es el módulo, no las coordenadas.'}]},
 {s:'1.2',fig:'coord32',q:String.raw`¿Qué significa que un vector tenga coordenadas $(3,-2)$ {{en la base canónica}}?`,
 tip:'¿Qué coordenada indica el desplazamiento horizontal y cuál el vertical? ¿Qué indica el signo?',o:[
-{t:'3 a la derecha y 2 hacia abajo.',r:'ok',e:'La primera coordenada es el desplazamiento horizontal y la segunda, el vertical; el signo menos indica hacia abajo.'},
-{t:'3 hacia arriba y 2 a la izquierda.',r:'fina',e:'Se ha cambiado el orden: la primera coordenada es la horizontal.'},
-{t:'3 a la derecha y 2 hacia arriba.',r:'media',e:'Se ha ignorado el signo de la segunda coordenada.'},
-{t:'Su módulo es 3 − 2 = 1.',r:'facil',e:'El módulo no se obtiene restando coordenadas.'}]},
+{t:'El vector avanza 3 unidades a la derecha y 2 hacia abajo.',r:'ok',e:'La primera coordenada es el desplazamiento horizontal y la segunda, el vertical; el signo menos indica hacia abajo.'},
+{t:'El vector avanza 3 unidades hacia arriba y 2 a la izquierda.',r:'fina',e:'Se ha cambiado el orden: la primera coordenada es la horizontal.'},
+{t:'El vector avanza 3 unidades a la derecha y 2 hacia arriba.',r:'media',e:'Se ha ignorado el signo de la segunda coordenada.'},
+{t:'El módulo del vector es 3 − 2 = 1.',r:'facil',e:'El módulo no se obtiene restando coordenadas.'}]},
 {s:'1.3',fig:'tri',q:String.raw`¿A qué es igual {{$\vec{AB}+\vec{BC}$}}?`,
 tip:'Mira la figura: el segundo vector empieza donde acaba el primero. ¿Dónde empieza y dónde acaba el recorrido completo?',o:[
 {t:String.raw`$\vec{AC}$`,r:'ok',e:'Regla del triángulo: la suma va del origen del primero (A) al extremo del segundo (C).'},
 {t:String.raw`$\vec{CA}$`,r:'fina',e:String.raw`Dirección correcta, pero sentido contrario: $\vec{CA}=-\vec{AC}$.`},
-{t:'No se pueden sumar, porque no tienen el mismo origen.',r:'media',e:'La regla del triángulo encadena precisamente vectores colocados uno a continuación del otro.'},
+{t:String.raw`$\vec{AB}$ y $\vec{BC}$ no se pueden sumar, porque no tienen el mismo origen.`,r:'media',e:'La regla del triángulo encadena precisamente vectores colocados uno a continuación del otro.'},
 {t:String.raw`Al número $|\vec{AB}|+|\vec{BC}|$.`,r:'facil',e:'La suma de dos vectores es un vector, y los módulos no se suman.'}]},
 {s:'1.3',q:String.raw`Dados $\vec u=(3,-1)$ y $\vec v=(-2,4)$,<br>calcula {{$\vec u+\vec v$}}.`,
 tip:'Se suman las coordenadas una a una. Cuidado con los signos.',o:[
@@ -199,8 +199,8 @@ tip:'Te preguntan por el ángulo, no por las coordenadas. ¿Qué parte de la def
 tip:'Fíjate en la condición que da el enunciado sobre los vectores. ¿Elimina alguna opción directamente?',o:[
 {t:String.raw`$\vec u$ y $\vec v$ son perpendiculares.`,r:'ok',e:String.raw`Como los módulos no son 0, tiene que ser $\cos\alpha=0$, es decir, $\alpha=90^\circ$.`},
 {t:'Al menos uno de los dos vectores es nulo.',r:'fina',e:'Sería una posibilidad para que el producto valga 0, pero el enunciado dice que no son nulos. Es un fallo de lectura, no de concepto.'},
-{t:'Tienen el mismo módulo.',r:'media',e:String.raw`El producto no dice nada de que los módulos sean iguales: $(1,0)\cdot(0,5)=0$.`},
-{t:'Son paralelos.',r:'facil',e:String.raw`Si fuesen paralelos, $\cos\alpha=\pm1$ y el producto no sería 0.`}]},
+{t:String.raw`$\vec u$ y $\vec v$ tienen el mismo módulo.`,r:'media',e:String.raw`El producto no dice nada de que los módulos sean iguales: $(1,0)\cdot(0,5)=0$.`},
+{t:String.raw`$\vec u$ y $\vec v$ son paralelos.`,r:'facil',e:String.raw`Si fuesen paralelos, $\cos\alpha=\pm1$ y el producto no sería 0.`}]},
 {s:'2.1',q:String.raw`El resultado de $\vec u\cdot\vec v$ es {{siempre}}:`,
 tip:'«Siempre» obliga a que se cumpla en todos los casos. Busca un caso que tumbe cada opción.',o:[
 {t:'Un número real (un escalar).',r:'ok',e:'Por eso se llama producto «escalar»: el resultado es un número, que puede ser positivo, negativo o cero.'},
@@ -227,8 +227,8 @@ tip:'Fíjate en el orden de los vectores. ¿Cambia algo en la definición si los
 {t:String.raw`$\frac15$`,r:'facil',e:'Cambiar el orden no invierte el número.'}]},
 {s:'2.1',q:String.raw`Si $|\vec u|=2$ y $|\vec v|=5$, ¿cuál es el {{mayor valor posible}} de $\vec u\cdot\vec v$ y {{cuándo}} se alcanza?`,
 tip:'Hay dos cosas que comprobar: el valor y la situación. Una opción puede acertar una y fallar la otra.',o:[
-{t:'10, cuando tienen la misma dirección y el mismo sentido.',r:'ok',e:String.raw`El máximo de $\cos\alpha$ es 1, con $\alpha=0^\circ$: $2\cdot5\cdot1=10$.`},
-{t:'10, cuando son perpendiculares.',r:'fina',e:'El valor es correcto, pero si son perpendiculares el producto es 0.'},
+{t:String.raw`10, cuando $\vec u$ y $\vec v$ tienen la misma dirección y el mismo sentido.`,r:'ok',e:String.raw`El máximo de $\cos\alpha$ es 1, con $\alpha=0^\circ$: $2\cdot5\cdot1=10$.`},
+{t:String.raw`10, cuando $\vec u$ y $\vec v$ son perpendiculares.`,r:'fina',e:'El valor es correcto, pero si son perpendiculares el producto es 0.'},
 {t:'No hay máximo: crece sin límite según el ángulo.',r:'media',e:String.raw`El coseno está entre −1 y 1, así que el producto está entre −10 y 10.`},
 {t:'7',r:'facil',e:'Es la suma de los módulos; el producto escalar multiplica.'}]},
 {s:'2.2',q:String.raw`Dados $\vec u=(3,-2)$ y $\vec v=(4,5)$,<br>calcula $\vec u\cdot\vec v$.`,
@@ -270,7 +270,7 @@ tip:'El cuadrado de un número negativo es positivo.',o:[
 {s:'2.3',q:String.raw`Dados $\vec u=(1,2)$ y $\vec v=(-2,1)$,<br>¿qué ángulo forman?`,
 tip:'Calcula primero el producto escalar. Si sale 0, piensa qué significa antes de dividir.',o:[
 {t:'90°',r:'ok',e:String.raw`$\vec u\cdot\vec v=-2+2=0$, luego $\cos\alpha=0$ y $\alpha=90^\circ$.`},
-{t:'No se puede calcular, porque se divide entre 0.',r:'fina',e:String.raw`El 0 está en el numerador: $\cos\alpha=\frac{0}{\sqrt5\cdot\sqrt5}=0$. Dividir 0 entre algo sí se puede.`},
+{t:'El ángulo no se puede calcular, porque se divide entre 0.',r:'fina',e:String.raw`El 0 está en el numerador: $\cos\alpha=\frac{0}{\sqrt5\cdot\sqrt5}=0$. Dividir 0 entre algo sí se puede.`},
 {t:'0°',r:'media',e:String.raw`Se confunde $\cos\alpha=0$ con $\alpha=0^\circ$; $\cos0^\circ=1$.`},
 {t:'180°',r:'facil',e:'Serían vectores de sentidos opuestos, y no lo son.'}]},
 {s:'2.3',fig:'ang45',q:String.raw`Dados $\vec u=(1,1)$ y $\vec v=(0,1)$,<br>¿qué ángulo forman?`,
@@ -305,8 +305,8 @@ tip:String.raw`Escribe la definición $\vec u\cdot\vec v=|\vec u||\vec v|\cos\al
 {t:String.raw`$\alpha=\dfrac{3}{2\cdot3}$`,r:'facil',e:'Eso es el coseno del ángulo, no el ángulo.'}]},
 {s:'2.4',fig:'proy',q:String.raw`Si la proyección de $\vec u$ sobre $\vec v$ es {{negativa}}, entonces:`,
 tip:'La proyección tiene el mismo signo que el producto escalar. ¿Qué dice ese signo?',o:[
-{t:'El ángulo que forman es obtuso.',r:'ok',e:String.raw`$\text{proy}=|\vec u|\cos\alpha<0\iff\cos\alpha<0$.`},
-{t:'Tienen la misma dirección y sentidos opuestos.',r:'fina',e:'Es un caso posible (180°), pero no el único: cualquier ángulo obtuso da proyección negativa.'},
+{t:String.raw`Los vectores $\vec u$ y $\vec v$ forman un ángulo obtuso.`,r:'ok',e:String.raw`$\text{proy}=|\vec u|\cos\alpha<0\iff\cos\alpha<0$.`},
+{t:String.raw`Los vectores $\vec u$ y $\vec v$ tienen la misma dirección y sentidos opuestos.`,r:'fina',e:'Es un caso posible (180°), pero no el único: cualquier ángulo obtuso da proyección negativa.'},
 {t:String.raw`$|\vec u|<|\vec v|$`,r:'media',e:'El signo no depende de qué módulo es mayor.'},
 {t:'No puede ser: una proyección es una longitud.',r:'facil',e:'La proyección lleva signo; su valor absoluto es la longitud de la sombra.'}]}
 ];
@@ -381,7 +381,7 @@ F.proy=`<svg viewBox="0 0 320 180" role="img" aria-label="Vectores u y v con el 
 <text class="sol" x="115" y="172" fill="var(--red)" font-size="12" text-anchor="middle">la sombra cae hacia el otro lado</text></svg>`;
 const $=id=>document.getElementById(id);
 const esc=s=>s;
-let ultima=-1,sel=new Set(),lista=[],i=0,aciertos=0,fallos=[],resp=false,orden=[];
+let ultima=-1,sel=new Set(),lista=[],i=0,aciertos=0,fallos=[],resp=false,orden=[],repite=false;
 const mezcla=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
 const tex=el=>{try{renderMathInElement(el,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false})}catch(e){}};
 
@@ -391,7 +391,8 @@ function filtros(){
   $('total').textContent=n?`${n} pregunta${n>1?'s':''} en el montón`:'Marca al menos una temática';
   $('go').disabled=!n;
 }
-function empezar(qs){
+function empezar(qs,rep){
+  repite=!!rep; // «Repetir las falladas» no cuenta en el registro (solo el primer intento)
   lista=$('mix').checked?mezcla(qs):qs.slice();i=0;aciertos=0;fallos=[];pinta();
 }
 function pinta(){
@@ -415,6 +416,7 @@ function responde(k){
   if(resp)return;resp=true;
   const q=lista[i],bien=q.o[k].r==='ok';
   if(bien)aciertos++;else fallos.push(q);
+  if(!repite&&window.MatesI)MatesI.anota(bien); // [acceso.js] envía aciertos/errores de la sesión a la hoja de control
   const box=$('q');box.classList.add('done','lee');
   box.querySelectorAll('.opt').forEach(li=>{
     const j=+li.dataset.k,o=q.o[j];
@@ -446,7 +448,7 @@ document.addEventListener('click',e=>{
   if(t.classList.contains('go')){responde(+t.dataset.k);return}
   if(t.id==='pista'){$('q').classList.toggle('lee');return}
   if(t.id==='sig'){i++;i<lista.length?pinta():fin();return}
-  if(t.id==='refallos'){empezar(fallos);return}
+  if(t.id==='refallos'){empezar(fallos,true);return}
   if(t.id==='otra'){empezar(actuales());return}
 });
 document.addEventListener('keydown',e=>{

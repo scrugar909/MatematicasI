@@ -6,6 +6,8 @@
    3) Google devuelve un token; el script de Apps Script lo verifica, comprueba que el correo
       está en la pestaña Alumnado y anota el acceso en Registro.
    4) La sesión dura mientras la pestaña esté abierta (sessionStorage) y como máximo HORAS_SESION (1 hora).
+   5) Repasos: cada respuesta (primer intento) llama a MatesI.anota(bien); se envían los TOTALES de la sesión
+      (aciertos y errores) con el código de sesión que dio el script al entrar, y el script los escribe en su fila del Registro.
    Nota: es un control y registro de accesos; el contenido sigue siendo público en el repositorio. */
 (function () {
   'use strict';
@@ -20,8 +22,8 @@
   const root = document.documentElement;
   const css = document.createElement('style');
   css.textContent =
-    'html.acc-bloq body>*:not(#acc){display:none!important}' +
-    '#acc{max-width:460px;margin:12vh auto 0;padding:28px 26px;background:var(--card,#fff);border:1.5px solid var(--line,#d4dceb);border-radius:16px;box-shadow:0 18px 40px -24px rgba(20,33,61,.55);text-align:center;font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--ink,#14213d)}' +
+    'html.acc-bloq body>*:not(#acc):not(#cab){display:none!important}' +
+    '#acc{max-width:460px;margin:10vh auto 0;padding:28px 26px;background:var(--card,#fff);border:1.5px solid var(--line,#d4dceb);border-radius:16px;box-shadow:0 18px 40px -24px rgba(20,33,61,.55);text-align:center;font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--ink,#14213d)}' +
     '#acc h2{font:700 24px/1.15 "Space Grotesk",system-ui,sans-serif;margin:0 0 8px}' +
     '#acc p{margin:0 0 14px;color:var(--soft,#53607a)}#acc .gbtn{display:flex;justify-content:center;min-height:44px;margin:6px 0 4px}' +
     '#acc .err{color:var(--red,#d1242f)}#acc button{font:inherit;padding:8px 16px;border-radius:10px;border:1.5px solid var(--blue,#1f4fd1);background:transparent;color:var(--blue,#1f4fd1);cursor:pointer}' +
@@ -45,7 +47,7 @@
   /* [A-3] Pantallas: login | espera | denegado */
   function pantalla(tipo, titulo, msg) {
     let caja = $('#acc');
-    if (!caja) { caja = document.createElement('section'); caja.id = 'acc'; document.body.prepend(caja); }
+    if (!caja) { caja = document.createElement('section'); caja.id = 'acc'; const c = $('#cab'); if (c) c.after(caja); else document.body.prepend(caja); }
     if (tipo === 'login') {
       caja.innerHTML = '<h2>Matemáticas I</h2><p>Acceso para el alumnado del IES Fuente de la Peña.<br>Entra con tu cuenta <b>g.educaand.es</b>.</p>' +
         '<div class="gbtn" id="acc-gbtn"></div><p class="err" id="acc-err" hidden></p>';
@@ -60,10 +62,13 @@
 
   /* [A-4] Barra superior con saludo y botón Salir (cuando ya hay sesión) */
   function barra() {
+    const html = '<span>Hola, ' + esc(SESION.nombre || SESION.email) + (SESION.grupo ? '<span class="grp"> · ' + esc(SESION.grupo) + '</span>' : '') + '</span><button type="button">Salir</button>';
+    const u = $('#cab-usr');   // si la página tiene cabecera, el saludo va en ella
+    if (u) { u.innerHTML = html; u.querySelector('button').onclick = salir; return; }
     if ($('#acc-barra')) return;
     const b = document.createElement('div');
     b.id = 'acc-barra';
-    b.innerHTML = '<span>Hola, ' + esc(SESION.nombre || SESION.email) + (SESION.grupo ? ' · ' + esc(SESION.grupo) : '') + '</span><button type="button">Salir</button>';
+    b.innerHTML = html;
     b.querySelector('button').onclick = salir;
     document.body.prepend(b);
   }
@@ -73,6 +78,7 @@
     SESION = null;
     if (window.google && google.accounts) google.accounts.id.disableAutoSelect();
     const b = $('#acc-barra'); if (b) b.remove();
+    const u = $('#cab-usr'); if (u) u.innerHTML = '';
     root.classList.add('acc-bloq');
     pantalla('login');
   }
@@ -92,12 +98,36 @@
       if (res.paso === 'token') return pantalla('denegado', 'No se ha podido entrar', /no es de/.test(res.motivo || '') ? 'Para entrar debes usar tu cuenta de g.educaand.es.' : 'No se ha podido verificar tu cuenta. Inténtalo de nuevo con tu cuenta g.educaand.es.');
       return pantalla('denegado', 'No se ha podido entrar', 'Se ha producido un error. Inténtalo de nuevo más tarde o escribe a ' + EMAIL + '.');
     }
-    SESION = { email: String(res.email || '').toLowerCase(), nombre: res.nombre || '', grupo: res.grupo || '', hasta: Date.now() + HORAS_SESION * 3600e3 };
+    SESION = { email: String(res.email || '').toLowerCase(), nombre: res.nombre || '', grupo: res.grupo || '', sesion: res.sesion || '', a: 0, e: 0, hasta: Date.now() + HORAS_SESION * 3600e3 };
     try { sessionStorage.setItem(CLAVE, JSON.stringify(SESION)); } catch (e) {}
     const caja = $('#acc'); if (caja) caja.remove();
     root.classList.remove('acc-bloq');
     barra();
   }
+
+  /* [A-8] Registro de respuestas de los repasos: MatesI.anota(true|false)
+     Se envían los totales (no "+1"): si un envío se pierde, el siguiente lo corrige,
+     y el script descarta los que lleguen desordenados (con menos respuestas que las ya anotadas). */
+  let pendiente = false;
+  function datos() { return JSON.stringify({ accion: 'respuesta', sesion: SESION.sesion, aciertos: SESION.a, errores: SESION.e }); }
+  function enviar() {
+    pendiente = true;
+    fetch(URL_SCRIPT, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: datos() })
+      .then((r) => r.text()).then((t) => { try { if (JSON.parse(t).ok) pendiente = false; } catch (e) {} })
+      .catch(() => {});
+  }
+  window.MatesI = {
+    anota(bien) {
+      if (!SESION || !SESION.sesion) return;   // sin sesión registrada no se anota nada
+      if (bien) SESION.a++; else SESION.e++;
+      try { sessionStorage.setItem(CLAVE, JSON.stringify(SESION)); } catch (e) {}
+      enviar();
+    }
+  };
+  // Si el último envío no se confirmó, se reintenta al salir de la página
+  window.addEventListener('pagehide', () => {
+    if (pendiente && SESION && SESION.sesion && navigator.sendBeacon) navigator.sendBeacon(URL_SCRIPT, new Blob([datos()], { type: 'text/plain;charset=utf-8' }));
+  });
 
   /* [A-6] Carga el servicio de Google y pinta el botón */
   function cargarGoogle() {
