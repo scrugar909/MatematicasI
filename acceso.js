@@ -13,8 +13,8 @@
 (function () {
   'use strict';
   /* [A-1] CONFIGURACIÓN */
-  const URL_ACCESO = 'https://script.google.com/a/macros/g.educaand.es/s/AKfycbyZPWe0N2zZgYCJ5vNEEPgoEDmnA9uT-vRXfcLE5fRObA0f0gucidXTqP3rOvw5iug6/exec';   // implantación «Acceso alumnado» (solo usuarios de g.educaand.es)
-  const URL_SCRIPT = 'https://script.google.com/macros/s/AKfycbzHy_LZtbOwMGn0meq-HaEdYEixKeu-PBRG228kzWk0aDJ43lvMg7Iidv30Jt9GbVKO/exec';
+  const URL_ACCESO = 'https://script.google.com/a/macros/g.educaand.es/s/AKfycbwSkoKxUrb-wTPEt1pmXRML4DY77oh2xog6Ysl1aUBj8zBwRUbWhVqUlACLxBSPJV54/exec';   // implantación «Acceso alumnado» (solo usuarios de g.educaand.es)
+  const URL_SCRIPT = 'https://script.google.com/macros/s/AKfycby6nX4u49dEmDWG2sk3bD322_Mlvk9mc_3zBT7Gd31D4HTBVUITyCUxHEgJZQ_7Zt_K/exec';   // implantación «Respuestas» (Quién tiene acceso: Cualquier usuario)
   const EMAIL = 'scrugar909@g.educaand.es';
   const CLAVE = 'mates1_sesion';
   const HORAS_SESION = 1;
