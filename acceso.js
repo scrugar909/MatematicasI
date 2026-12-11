@@ -59,7 +59,10 @@
     if (tipo === 'login') {
       caja.innerHTML = '<h2>Matemáticas I</h2><p>Acceso para el alumnado del IES Fuente de la Peña.<br>Entra con tu cuenta <b>g.educaand.es</b>.</p>' +
         '<p><a class="acc-google" href="' + esc(URL_ACCESO + '?volver=' + encodeURIComponent(location.href.split('#')[0])) + '">Entrar con mi cuenta educaand</a></p>' +
+        '<p class="acc-nota" id="acc-espera" hidden>Abriendo Google…</p>' +
         '<p class="acc-nota">Te pedirá tu correo y tu contraseña de educaand si no los tienes ya abiertos en el navegador. Si Google da un error, prueba en una ventana de incógnito.</p>';
+      const g = caja.querySelector('.acc-google');
+      if (g) g.addEventListener('click', () => { const e = $('#acc-espera'); if (e) e.hidden = false; g.style.opacity = '.6'; });
     } else if (tipo === 'espera') {
       caja.innerHTML = '<h2>Comprobando tu acceso…</h2><p>Puede tardar unos segundos.</p>';
     } else {
@@ -99,14 +102,15 @@
       const b64 = m[1].replace(/-/g, '+').replace(/_/g, '/');
       const bin = atob(b64 + '==='.slice((b64.length + 3) % 4));
       const res = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0))));
-      if (!res.t || Date.now() - res.t > 10 * 60e3) return { ok: false, paso: 'caducado' };
+      if (!res.t || Math.abs(Date.now() - res.t) > 30 * 60e3) return { ok: false, paso: 'caducado' };   // margen amplio por si el reloj del móvil va desfasado
       return res;
-    } catch (e) { return { ok: false, paso: 'script' }; }
+    } catch (e) { return { ok: false, paso: 'lectura' }; }
   }
 
   /* [A-5] Resultado de la entrada */
   function resultado(res) {
-    if (res.paso === 'caducado') return pantalla('login');
+    if (res.paso === 'caducado') return pantalla('denegado', 'Vuelve a entrar', 'El enlace de entrada ha caducado (o la hora del móvil no es correcta). Pulsa el botón y entra otra vez.');
+    if (res.paso === 'lectura') return pantalla('denegado', 'No se ha podido entrar', 'No se han podido leer los datos de entrada. Vuelve a intentarlo; si se repite, abre la web en Chrome (no dentro de otra aplicación).');
     if (res.paso === 'cuenta') return pantalla('denegado', 'No se ha podido entrar', 'Google no ha dado tu cuenta. Abre la web en una ventana de incógnito, entra solo con tu cuenta de educaand y vuelve a intentarlo.');
     if (res.paso === 'token') return pantalla('denegado', 'No se ha podido entrar', (res.motivo || 'Cuenta no válida.') + ' Escribe solo tu usuario de educaand, sin @g.educaand.es.');
     if (!res.ok) {
