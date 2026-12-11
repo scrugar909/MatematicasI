@@ -6,7 +6,6 @@
       del Apps Script (solo g.educaand.es). Google pide correo y contraseña si hace falta; el script lee el correo
       verificado, comprueba Alumnado, anota el acceso y devuelve al alumno aquí con sus datos (#acc=…).
       (No se usa «Iniciar sesión con Google» como aplicación externa: la Junta la bloquea al alumnado.)
-   3) Plan B (plegado): escribir el usuario y pulsar «Entrar»; el script comprueba Alumnado (sin verificar identidad).
    4) La sesión dura mientras la pestaña esté abierta (sessionStorage) y como máximo HORAS_SESION (1 hora).
    5) Repasos: cada respuesta (primer intento) llama a MatesI.anota(bien); se envían los TOTALES de la sesión
       (aciertos y errores) con el código de sesión que dio el script al entrar, y el script los escribe en su fila del Registro.
@@ -15,7 +14,6 @@
   'use strict';
   /* [A-1] CONFIGURACIÓN */
   const URL_ACCESO = 'https://script.google.com/a/macros/g.educaand.es/s/AKfycbyZPWe0N2zZgYCJ5vNEEPgoEDmnA9uT-vRXfcLE5fRObA0f0gucidXTqP3rOvw5iug6/exec';   // implantación «Acceso alumnado» (solo usuarios de g.educaand.es)
-  const CLAVE_CUENTA = 'mates1_cuenta';   // recuerda en el dispositivo la última cuenta escrita
   const URL_SCRIPT = 'https://script.google.com/macros/s/AKfycbzHy_LZtbOwMGn0meq-HaEdYEixKeu-PBRG228kzWk0aDJ43lvMg7Iidv30Jt9GbVKO/exec';
   const EMAIL = 'scrugar909@g.educaand.es';
   const CLAVE = 'mates1_sesion';
@@ -61,15 +59,7 @@
     if (tipo === 'login') {
       caja.innerHTML = '<h2>Matemáticas I</h2><p>Acceso para el alumnado del IES Fuente de la Peña.<br>Entra con tu cuenta <b>g.educaand.es</b>.</p>' +
         '<p><a class="acc-google" href="' + esc(URL_ACCESO + '?volver=' + encodeURIComponent(location.href.split('#')[0])) + '">Entrar con mi cuenta educaand</a></p>' +
-        '<p class="acc-nota">Te pedirá tu correo y tu contraseña de educaand si no los tienes ya abiertos en el navegador. Si Google da un error, prueba en una ventana de incógnito.</p>' +
-        '<details class="acc-b"><summary>¿No puedes entrar así? Escribe tu usuario</summary>' +
-        '<form id="acc-form" autocomplete="on"><label for="acc-cuenta" class="acc-lbl">Tu usuario de educaand</label>' +
-        '<div class="acc-campo"><input id="acc-cuenta" name="username" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="tu usuario" required><span>@g.educaand.es</span></div>' +
-        '<button type="submit" class="acc-entrar">Entrar</button></form></details>';
-      let previa = ''; try { previa = localStorage.getItem(CLAVE_CUENTA) || ''; } catch (e) {}
-      const inp = $('#acc-cuenta'); inp.value = previa.split('@')[0];
-      inp.oninput = () => { if (inp.value.includes('@')) inp.value = inp.value.split('@')[0]; };   // si pegan el correo entero, se queda solo el usuario
-      $('#acc-form').onsubmit = (ev) => { ev.preventDefault(); entrar(inp.value); };
+        '<p class="acc-nota">Te pedirá tu correo y tu contraseña de educaand si no los tienes ya abiertos en el navegador. Si Google da un error, prueba en una ventana de incógnito.</p>';
     } else if (tipo === 'espera') {
       caja.innerHTML = '<h2>Comprobando tu acceso…</h2><p>Puede tardar unos segundos.</p>';
     } else {
@@ -114,21 +104,7 @@
     } catch (e) { return { ok: false, paso: 'script' }; }
   }
 
-  /* [A-5] El alumno escribe su cuenta -> la comprueba el script */
-  async function entrar(texto) {
-    const cuenta = String(texto || '').trim();
-    if (!cuenta) return;
-    try { localStorage.setItem(CLAVE_CUENTA, cuenta); } catch (e) {}
-    pantalla('espera');
-    let res;
-    try {
-      const r = await fetch(URL_SCRIPT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ accion: 'entrar', email: cuenta }) });
-      res = JSON.parse(await r.text());
-    } catch (e) {
-      return pantalla('denegado', 'No se ha podido entrar', 'No se ha podido conectar con el servidor. Comprueba tu conexión e inténtalo de nuevo.');
-    }
-    resultado(res);
-  }
+  /* [A-5] Resultado de la entrada */
   function resultado(res) {
     if (res.paso === 'caducado') return pantalla('login');
     if (res.paso === 'cuenta') return pantalla('denegado', 'No se ha podido entrar', 'Google no ha dado tu cuenta. Abre la web en una ventana de incógnito, entra solo con tu cuenta de educaand y vuelve a intentarlo.');
