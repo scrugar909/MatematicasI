@@ -84,8 +84,6 @@ document.addEventListener('mates:sesion',()=>{
     }).catch(()=>{}))).then(()=>{
     if(!abiertos.length)return;
     document.getElementById('rec-abiertos').innerHTML='Recompensas abiertas ahora → '+abiertos.join(' · ');
-    // La explicación se abre sola una vez por sesión si hay algún tema con recompensas abiertas
-    try{const k='mates1_ayuda_rec_'+((MatesI.sesion()||{}).sesion||'');if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');if(!dRec.open)abreRec()}}catch(e){}
   });
 });
 }

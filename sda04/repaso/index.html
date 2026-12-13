@@ -486,7 +486,6 @@ function cargaEstado(){
   ESTADO=null;premios();
   MatesI.post('estado',{tema:TEMA,titulo:TITULO,preguntas:Q.length}).then(r=>{ESTADO=r;premios();
     // Al entrar en el repaso, la ayuda de las medallas se abre sola (una vez por sesión) si el tema tiene recompensas abiertas
-    try{const k='mates1_ayuda_med_'+TEMA+'_'+((MatesI.sesion()||{}).sesion||'');if(r&&r.ok&&r.abierto&&!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');setTimeout(()=>{const d=$('dlg-medallas');if(d&&!d.open)d.showModal()},300)}}catch(e){}
   });
 }
 document.addEventListener('mates:sesion',cargaEstado);
