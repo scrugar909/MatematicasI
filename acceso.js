@@ -104,7 +104,10 @@
 
   /* [A-4] Barra superior con saludo y botón Salir (cuando ya hay sesión) */
   function barra() {
-    const html = '<span>Hola, ' + esc(SESION.nombre || SESION.email) + (SESION.grupo ? '<span class="grp"> · ' + esc(SESION.grupo) + '</span>' : '') + '</span><button type="button">Salir</button>';
+    // Profesorado (Grupo «Profesor» en Alumnado): enlace al panel de control (el script vuelve a comprobar la cuenta)
+    const esProfe = /^profesor/i.test(String(SESION.grupo || '').trim());
+    const panel = esProfe ? '<a class="acc-panel" href="' + esc(URL_ACCESO + '?panel=1') + '" target="_blank" rel="noopener">📊 Panel</a>' : '';
+    const html = '<span>Hola, ' + esc(SESION.nombre || SESION.email) + (SESION.grupo ? '<span class="grp"> · ' + esc(SESION.grupo) + '</span>' : '') + '</span><span class="acc-bot">' + panel + '<button type="button">Salir</button></span>';
     const u = $('#cab-usr');   // si la página tiene cabecera, el saludo va en ella
     if (u) { u.innerHTML = html; u.querySelector('button').onclick = salir; return; }
     if ($('#acc-barra')) return;

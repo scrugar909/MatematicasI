@@ -20,3 +20,6 @@
 #cab .cab-yo{flex:none;width:52px;height:52px;display:block}
 #cab-usr button{font:inherit;font-size:13px;padding:2px 10px;border-radius:8px;border:1px solid var(--line,#d4dceb);background:var(--card,#fff);color:inherit;cursor:pointer}
 @media (max-width:480px){#cab .cab-logo,#cab .cab-yo{width:40px;height:40px}#cab-usr .grp{display:none}}
+
+#cab-usr .acc-bot{display:flex;gap:6px;justify-content:flex-end}
+#cab-usr .acc-panel{font-size:13px;padding:2px 10px;border-radius:8px;border:1px solid #1f4fd1;background:#1f4fd1;color:#fff;text-decoration:none;white-space:nowrap}
