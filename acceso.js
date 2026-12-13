@@ -16,6 +16,7 @@
   const URL_ACCESO = 'https://script.google.com/a/macros/g.educaand.es/s/AKfycbz9JLaW987Boq8ljx3N6lwtqci1qCvH5rqXUaa9SCTBxFGqRZj7eJSNAM5KIWKaBZY/exec';   // implantación «Acceso alumnado» (solo usuarios de g.educaand.es)
   const URL_SCRIPT = 'https://script.google.com/macros/s/AKfycbyxNDhpEY6hywjTMVfssjZwNndqzP5QV7XvXXj9btRvYWYHKQg4fJMjuKLI-JkFpy6d/exec';   // implantación «Respuestas» (Quién tiene acceso: Cualquier usuario)
   const EMAIL = 'scrugar909@g.educaand.es';
+  const CLIENT_ID = '594201281818-avdkom32fm6lfp4epodtd3u0mrtnajm2.apps.googleusercontent.com';   // ID de cliente del PRA: solo para cuentas EXTERNAS (Gmail)
   const CLAVE = 'mates1_sesion';
   const HORAS_SESION = 1;
 
@@ -33,7 +34,9 @@
     '#acc .acc-aviso b{color:#3d2c00}#acc .acc-aviso p{color:#3d2c00;margin:6px 0 0;font-size:14px}' +
     '#acc .acc-incog{flex:none;width:24px;height:24px;color:#3d2c00}' +
     '#acc #acc-copiar{margin:10px 0 4px;width:100%;min-height:44px;border-color:#b07f00;color:#3d2c00;background:#fff}' +
-    '#acc details:not(.acc-aviso){margin-top:6px;text-align:left;border-top:1px dashed var(--line,#d4dceb);padding-top:10px}#acc summary{cursor:pointer;color:var(--soft,#53607a);font-size:15px;min-height:32px}#acc details form{margin-top:10px}' +
+    '#acc .acc-ext{text-align:left;margin:10px 0 0;font-size:14px;color:var(--soft,#53607a)}#acc .acc-ext summary{cursor:pointer;min-height:36px;padding:6px 0}#acc .acc-ext b{color:var(--blue,#1f4fd1)}' +
+    '#acc .acc-ext p{font-size:14px;margin:6px 0}#acc .gbtn{display:flex;justify-content:center;min-height:44px;margin:6px 0 4px}#acc .err{color:#b42318;font-size:14px}' +
+    '#acc details:not(.acc-aviso):not(.acc-ext){margin-top:6px;text-align:left;border-top:1px dashed var(--line,#d4dceb);padding-top:10px}#acc summary{cursor:pointer;color:var(--soft,#53607a);font-size:15px;min-height:32px}#acc details form{margin-top:10px}' +
     '#acc button.acc-entrar{background:var(--card,#fff)!important;color:var(--blue,#1f4fd1)!important;border:1.5px solid var(--blue,#1f4fd1)!important}' +
     '#acc form{display:grid;gap:10px;text-align:left}#acc .acc-lbl{font-weight:700;font-size:15px}' +
     '#acc .acc-campo{display:flex;align-items:center;border:1.5px solid var(--line,#d4dceb);border-radius:10px;background:var(--bg,#fff);overflow:hidden}#acc .acc-campo:focus-within{outline:3px solid var(--blue,#1f4fd1);outline-offset:1px}' +
@@ -78,9 +81,14 @@
         '<details class="acc-aviso"><summary><svg class="acc-incog" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 27h36l-4-15c-1-3-4-4-7-3l-7 3-7-3c-3-1-6 0-7 3z" fill="currentColor"/><rect x="6" y="27" width="52" height="5" rx="2.5" fill="currentColor"/><circle cx="21" cy="45" r="8" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="43" cy="45" r="8" fill="none" stroke="currentColor" stroke-width="4"/><path d="M29 44c2-2 4-2 6 0" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg><span>¿Problemas para entrar? Usa una <b>pestaña de incógnito</b></span></summary>' +
         '<p>Si Google no te deja elegir tu cuenta de educaand, abre la web en una pestaña de incógnito y entra desde allí.</p>' +
         '<p class="acc-como"><b>Chrome:</b> ⋮ › Nueva pestaña de incógnito<br><b>Safari:</b> pestañas › Privada</p>' +
-        '<button type="button" id="acc-copiar">Copiar el enlace de la web</button></details>';
+        '<button type="button" id="acc-copiar">Copiar el enlace de la web</button></details>' +
+        '<details class="acc-ext" id="acc-ext"><summary>¿No tienes cuenta de educaand? <b>Entra con otra cuenta de Google</b></summary>' +
+        '<p>Solo para personas que el profesor haya añadido a la lista con su cuenta de Google.</p>' +
+        '<div class="gbtn" id="acc-gbtn"></div><p class="err" id="acc-err" hidden></p></details>';
       const cp = $('#acc-copiar');
       if (cp) cp.onclick = async () => { try { await navigator.clipboard.writeText(location.href.split('#')[0]); cp.textContent = 'Enlace copiado: pégalo en la pestaña de incógnito'; } catch (e) { cp.textContent = location.href.split('#')[0]; } };
+      const ext = $('#acc-ext');
+      if (ext) ext.addEventListener('toggle', () => { if (ext.open) { cargarGoogle(); iniciarGoogle(0); } });
       const g = caja.querySelector('.acc-google');
       if (g) g.addEventListener('click', () => { const e = $('#acc-espera'); if (e) e.hidden = false; g.style.opacity = '.6'; });
     } else if (tipo === 'espera') {
@@ -132,10 +140,9 @@
     if (res.paso === 'caducado') return pantalla('denegado', 'Vuelve a entrar', 'El enlace de entrada ha caducado (o la hora del móvil no es correcta). Pulsa el botón y entra otra vez.');
     if (res.paso === 'lectura') return pantalla('denegado', 'No se ha podido entrar', 'No se han podido leer los datos de entrada. Vuelve a intentarlo; si se repite, abre la web en Chrome (no dentro de otra aplicación).');
     if (res.paso === 'cuenta') return pantalla('denegado', 'No se ha podido entrar', 'Google no ha dado tu cuenta. Abre la web en una ventana de incógnito, entra solo con tu cuenta de educaand y vuelve a intentarlo.');
-    if (res.paso === 'token') return pantalla('denegado', 'No se ha podido entrar', (res.motivo || 'Cuenta no válida.') + ' Escribe solo tu usuario de educaand, sin @g.educaand.es.');
     if (!res.ok) {
       if (res.paso === 'alumnado') return pantalla('denegado', 'Cuenta no autorizada', 'Tu cuenta (' + res.email + ') no figura en la lista del alumnado de Matemáticas I. Si crees que es un error, díselo a tu profesor o escribe a ' + EMAIL + '.');
-      if (res.paso === 'token') return pantalla('denegado', 'No se ha podido entrar', /no es de/.test(res.motivo || '') ? 'Para entrar debes usar tu cuenta de g.educaand.es.' : 'No se ha podido verificar tu cuenta. Inténtalo de nuevo con tu cuenta g.educaand.es.');
+      if (res.paso === 'token') return pantalla('denegado', 'No se ha podido entrar', 'No se ha podido verificar tu cuenta de Google (' + (res.motivo || 'error') + '). Inténtalo de nuevo.');
       return pantalla('denegado', 'No se ha podido entrar', 'Se ha producido un error. Inténtalo de nuevo más tarde o escribe a ' + EMAIL + '.');
     }
     SESION = { email: String(res.email || '').toLowerCase(), nombre: res.nombre || '', grupo: res.grupo || '', sesion: res.sesion || '', a: 0, e: 0, hasta: Date.now() + HORAS_SESION * 3600e3 };
@@ -176,6 +183,40 @@
   window.addEventListener('pagehide', () => {
     if (pendiente && SESION && SESION.sesion && navigator.sendBeacon) navigator.sendBeacon(URL_SCRIPT, new Blob([datos()], { type: 'text/plain;charset=utf-8' }));
   });
+
+  /* [A-6] Cuentas EXTERNAS: «Iniciar sesión con Google» (con el ID de cliente del PRA).
+     La Junta lo bloquea a las cuentas de alumnado de educaand, pero funciona con Gmail.
+     El script verifica el token y solo deja pasar a quien esté en la pestaña Alumnado. */
+  function cargarGoogle() {
+    if (document.querySelector('script[src*="accounts.google.com/gsi/client"]')) return;
+    const sc = document.createElement('script');
+    sc.src = 'https://accounts.google.com/gsi/client'; sc.async = true; sc.defer = true;
+    document.head.appendChild(sc);
+  }
+  function iniciarGoogle(n) {
+    if (window.google && google.accounts && google.accounts.id) {
+      google.accounts.id.initialize({ client_id: CLIENT_ID, callback: alToken, auto_select: false });
+      google.accounts.id.renderButton($('#acc-gbtn'), { theme: 'outline', size: 'large', text: 'signin_with', locale: 'es' });
+      return;
+    }
+    if (n > 60) {
+      const e = $('#acc-err');
+      if (e) { e.textContent = 'No se ha podido cargar el inicio de sesión de Google. Comprueba tu conexión y recarga la página.'; e.hidden = false; }
+      return;
+    }
+    setTimeout(() => iniciarGoogle(n + 1), 150);
+  }
+  async function alToken(resp) {
+    pantalla('espera');
+    let res;
+    try {
+      const r = await fetch(URL_SCRIPT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ token: resp.credential }) });
+      res = JSON.parse(await r.text());
+    } catch (e) {
+      return pantalla('denegado', 'No se ha podido entrar', 'No se ha podido conectar con el servidor. Comprueba tu conexión e inténtalo de nuevo.');
+    }
+    resultado(res);
+  }
 
   /* [A-7] Arranque */
   document.addEventListener('DOMContentLoaded', () => {
