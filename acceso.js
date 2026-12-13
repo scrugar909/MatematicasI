@@ -56,9 +56,10 @@
   const $ = (sel) => document.querySelector(sel);
   const esc = (t) => String(t || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-  /* [A-2b] Enlace del botón. En PRUEBA (?selector=1 en la dirección) pasa antes por el selector de cuentas de Google,
-     para que quien tenga varias cuentas abiertas elija la de educaand sin usar incógnito. */
-  const SELECTOR = /[?&]selector=1\b/.test(location.search);
+  /* [A-2b] Enlace del botón: pasa SIEMPRE por el selector de cuentas de Google, para que el alumno elija
+     su cuenta de educaand (en el móvil suele tener abierta por defecto la personal). Probado el 13/12/2026.
+     Con ?selector=0 en la dirección se entra directamente, sin selector (por si algún día diera problemas). */
+  const SELECTOR = !/[?&]selector=0\b/.test(location.search);
   function enlaceEntrar() {
     const destino = URL_ACCESO + '?volver=' + encodeURIComponent(location.href.split('#')[0]);
     return SELECTOR ? 'https://accounts.google.com/AccountChooser?continue=' + encodeURIComponent(destino) : destino;
@@ -71,7 +72,7 @@
     if (tipo === 'login') {
       caja.innerHTML = '<h2>Matemáticas I</h2><p>Acceso para el alumnado del IES Fuente de la Peña.<br>Entra con tu cuenta <b>g.educaand.es</b>.</p>' +
         '<p><a class="acc-google" href="' + esc(enlaceEntrar()) + '">Entrar con mi cuenta educaand</a></p>' +
-        (SELECTOR ? '<p class="acc-nota"><b>Modo prueba:</b> antes de entrar, Google te dejará elegir la cuenta.</p>' : '') +
+        (SELECTOR ? '<p class="acc-nota">Google te pedirá que <b>elijas la cuenta</b>: escoge la de <b>@g.educaand.es</b>.</p>' : '') +
         '<p class="acc-nota" id="acc-espera" hidden>Abriendo Google…</p>' +
         '<p class="acc-nota">Google te pedirá tu correo y tu contraseña de educaand si hace falta.</p>' +
         '<div class="acc-aviso"><svg class="acc-incog" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 27h36l-4-15c-1-3-4-4-7-3l-7 3-7-3c-3-1-6 0-7 3z" fill="currentColor"/><rect x="6" y="27" width="52" height="5" rx="2.5" fill="currentColor"/><circle cx="21" cy="45" r="8" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="43" cy="45" r="8" fill="none" stroke="currentColor" stroke-width="4"/><path d="M29 44c2-2 4-2 6 0" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg><div><b>Mejor en una pestaña de incógnito</b>' +
