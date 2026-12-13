@@ -6,14 +6,15 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#ffffff"><meta name="apple-mobile-web-app-title" content="Mates I"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap">
-<link rel="stylesheet" href="estilo.css"><link rel="stylesheet" href="cabecera.css?v=7"><script src="acceso.js?v=23"></script>
+<link rel="stylesheet" href="estilo.css"><link rel="stylesheet" href="cabecera.css?v=7"><script src="acceso.js?v=23"></script><script src="medallas.js?v=1"></script>
 </head>
 <body>
 <div id="cab"><div class="cab-in"><a class="cab-logo" href="./"><img src="img/ies.png?v=4" alt="IES Fuente de la Peña" width="52" height="52"></a><div class="cab-txt"><div class="cab-ruta">IES Fuente de la Peña · 1.º de Bachillerato</div><div class="cab-tit">Matemáticas I</div></div><div id="cab-usr"></div><img class="cab-yo" src="img/sc.png?v=4" alt="Logotipo SC" width="52" height="52"></div></div>
 <div class="wrap">
 <p class="sub">1.º de Bachillerato · IES Fuente de la Peña. Material de repaso de cada situación de aprendizaje (SdA).</p>
+<style>.item{position:relative}.item .rec{position:absolute;top:-10px;right:-6px;display:flex;align-items:center;gap:2px;padding:2px 8px 2px 2px;border-radius:999px;background:#fff8e1;border:1.5px solid #e9c46a;font-size:12px;font-weight:700;color:#5a4200}</style>
 <ul class="lista">
-<li><a class="item" href="sda04/"><span class="num">04</span><div><h2>Vectores y rectas</h2><p>Vectores, producto escalar, puntos y ecuaciones de la recta.</p></div></a></li>
+<li><a class="item" href="sda04/" data-tema="SdA04" data-titulo="Vectores y rectas"><span class="num">04</span><div><h2>Vectores y rectas</h2><p>Vectores, producto escalar, puntos y ecuaciones de la recta.</p></div></a></li>
 </ul>
 <style>
 #instalar{display:flex;align-items:center;gap:12px;width:100%;margin:18px 0 0;padding:12px 16px;border-radius:14px;border:1.5px dashed var(--blue);background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
@@ -39,6 +40,18 @@
 </dialog>
 </div>
 <script>
+{
+// Distintivo de medalla en los temas que tienen abiertas las recompensas (según las fechas del profesor)
+document.addEventListener('mates:sesion',()=>{
+  if(!(window.MatesI&&MatesI.sesion()))return;
+  document.querySelectorAll('.item[data-tema]').forEach(a=>{
+    MatesI.post('estado',{tema:a.dataset.tema,titulo:a.dataset.titulo}).then(e=>{
+      if(!e||!e.ok||!e.abierto||a.querySelector('.rec'))return;
+      a.insertAdjacentHTML('beforeend','<span class="rec" title="Recompensas abiertas hasta el '+e.cierre.split('-').reverse().join('/')+'">'+medallaSVG(e.medalla||'Oro',22)+(e.medalla?'Tu '+e.medalla.toLowerCase():'Recompensas')+'</span>');
+    });
+  });
+});
+}
 {
 // Botón «Instalar la app»: no se muestra si ya se está usando como app instalada
 const b=document.getElementById('instalar'),d=document.getElementById('dlg-app'),ya=document.getElementById('app-ya');
