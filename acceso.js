@@ -13,7 +13,14 @@
 (function () {
   'use strict';
   /* [A-1] CONFIGURACIÓN */
-  const URL_ACCESO = 'https://script.google.com/macros/s/AKfycbz9JLaW987Boq8ljx3N6lwtqci1qCvH5rqXUaa9SCTBxFGqRZj7eJSNAM5KIWKaBZY/exec';   // implantación «Acceso alumnado» (Cualquier usuario con una cuenta de Google)
+  /* Dirección de la implantación «Acceso alumnado» (Cualquier usuario con una cuenta de Google).
+     · Alumnado y profesorado de educaand: ruta /a/macros/g.educaand.es/ → Google usa SIEMPRE la sesión de educaand,
+       aunque en el navegador haya otras cuentas abiertas (Gmail personal por defecto, como en el iMac).
+     · Cuentas externas (Gmail): la web se abre con ?externa=1 → ruta normal /macros/s/, y se confirman con Google. */
+  const EXTERNA = /[?&]externa=1\b/.test(location.search);
+  const URL_ACCESO = EXTERNA
+    ? 'https://script.google.com/macros/s/AKfycbz9JLaW987Boq8ljx3N6lwtqci1qCvH5rqXUaa9SCTBxFGqRZj7eJSNAM5KIWKaBZY/exec'
+    : 'https://script.google.com/a/macros/g.educaand.es/s/AKfycbz9JLaW987Boq8ljx3N6lwtqci1qCvH5rqXUaa9SCTBxFGqRZj7eJSNAM5KIWKaBZY/exec';
   const URL_SCRIPT = 'https://script.google.com/macros/s/AKfycbyxNDhpEY6hywjTMVfssjZwNndqzP5QV7XvXXj9btRvYWYHKQg4fJMjuKLI-JkFpy6d/exec';   // implantación «Respuestas» (Quién tiene acceso: Cualquier usuario)
   const EMAIL = 'scrugar909@g.educaand.es';
   const CLIENT_ID = '594201281818-avdkom32fm6lfp4epodtd3u0mrtnajm2.apps.googleusercontent.com';   // ID de cliente del PRA: solo para cuentas EXTERNAS (Gmail)
