@@ -28,11 +28,12 @@
     '#acc h2{font:700 24px/1.15 "Space Grotesk",system-ui,sans-serif;margin:0 0 8px}' +
     '#acc p{margin:0 0 14px;color:var(--soft,#53607a)}#acc .gbtn{display:flex;justify-content:center;min-height:44px;margin:6px 0 4px}' +
     '#acc .acc-google{display:block;padding:14px 20px;border-radius:12px;background:var(--blue,#1f4fd1);color:#fff;font-weight:700;text-decoration:none}#acc .acc-nota{font-size:14px}' +
-    '#acc .acc-aviso{display:flex;gap:12px;align-items:flex-start;text-align:left;margin:16px 0 4px;padding:14px;border-radius:14px;background:#fff4d6;border:2px solid #e0a400;color:#3d2c00}' +
-    '#acc .acc-aviso b{color:#3d2c00}#acc .acc-aviso p{color:#3d2c00;margin:6px 0 0;font-size:15px}#acc .acc-aviso>div>b:first-child{font-size:18px}' +
-    '#acc .acc-incog{flex:none;width:52px;height:52px;color:#3d2c00}#acc .acc-como{font-size:14px!important}' +
-    '#acc #acc-copiar{margin-top:10px;width:100%;min-height:44px;border-color:#b07f00;color:#3d2c00;background:#fff}' +
-    '#acc details{margin-top:6px;text-align:left;border-top:1px dashed var(--line,#d4dceb);padding-top:10px}#acc summary{cursor:pointer;color:var(--soft,#53607a);font-size:15px;min-height:32px}#acc details form{margin-top:10px}' +
+    '#acc .acc-aviso{text-align:left;margin:14px 0 0;padding:8px 12px;border-radius:12px;background:#fff8e1;border:1.5px solid #e9c46a;color:#3d2c00;font-size:14px}' +
+    '#acc .acc-aviso summary{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:36px;list-style:none}#acc .acc-aviso summary::-webkit-details-marker{display:none}' +
+    '#acc .acc-aviso b{color:#3d2c00}#acc .acc-aviso p{color:#3d2c00;margin:6px 0 0;font-size:14px}' +
+    '#acc .acc-incog{flex:none;width:24px;height:24px;color:#3d2c00}' +
+    '#acc #acc-copiar{margin:10px 0 4px;width:100%;min-height:44px;border-color:#b07f00;color:#3d2c00;background:#fff}' +
+    '#acc details:not(.acc-aviso){margin-top:6px;text-align:left;border-top:1px dashed var(--line,#d4dceb);padding-top:10px}#acc summary{cursor:pointer;color:var(--soft,#53607a);font-size:15px;min-height:32px}#acc details form{margin-top:10px}' +
     '#acc button.acc-entrar{background:var(--card,#fff)!important;color:var(--blue,#1f4fd1)!important;border:1.5px solid var(--blue,#1f4fd1)!important}' +
     '#acc form{display:grid;gap:10px;text-align:left}#acc .acc-lbl{font-weight:700;font-size:15px}' +
     '#acc .acc-campo{display:flex;align-items:center;border:1.5px solid var(--line,#d4dceb);border-radius:10px;background:var(--bg,#fff);overflow:hidden}#acc .acc-campo:focus-within{outline:3px solid var(--blue,#1f4fd1);outline-offset:1px}' +
@@ -72,13 +73,12 @@
     if (tipo === 'login') {
       caja.innerHTML = '<h2>Matemáticas I</h2><p>Acceso para el alumnado del IES Fuente de la Peña.<br>Entra con tu cuenta <b>g.educaand.es</b>.</p>' +
         '<p><a class="acc-google" href="' + esc(enlaceEntrar()) + '">Entrar con mi cuenta educaand</a></p>' +
-        (SELECTOR ? '<p class="acc-nota">Google te pedirá que <b>elijas la cuenta</b>: escoge la de <b>@g.educaand.es</b>.</p>' : '') +
+        (SELECTOR ? '<p class="acc-nota">Google te pedirá que <b>elijas la cuenta</b>: escoge la de <b>@g.educaand.es</b> (y, si hace falta, escribe tu contraseña).</p>' : '') +
         '<p class="acc-nota" id="acc-espera" hidden>Abriendo Google…</p>' +
-        '<p class="acc-nota">Google te pedirá tu correo y tu contraseña de educaand si hace falta.</p>' +
-        '<div class="acc-aviso"><svg class="acc-incog" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 27h36l-4-15c-1-3-4-4-7-3l-7 3-7-3c-3-1-6 0-7 3z" fill="currentColor"/><rect x="6" y="27" width="52" height="5" rx="2.5" fill="currentColor"/><circle cx="21" cy="45" r="8" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="43" cy="45" r="8" fill="none" stroke="currentColor" stroke-width="4"/><path d="M29 44c2-2 4-2 6 0" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg><div><b>Mejor en una pestaña de incógnito</b>' +
-        '<p>Si en tu móvil está abierta otra cuenta de Google (tu Gmail, por ejemplo), Google no te reconocerá. Abre la web en una <b>pestaña de incógnito</b> y entra con tu cuenta de educaand.</p>' +
+        '<details class="acc-aviso"><summary><svg class="acc-incog" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 27h36l-4-15c-1-3-4-4-7-3l-7 3-7-3c-3-1-6 0-7 3z" fill="currentColor"/><rect x="6" y="27" width="52" height="5" rx="2.5" fill="currentColor"/><circle cx="21" cy="45" r="8" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="43" cy="45" r="8" fill="none" stroke="currentColor" stroke-width="4"/><path d="M29 44c2-2 4-2 6 0" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg><span>¿Problemas para entrar? Usa una <b>pestaña de incógnito</b></span></summary>' +
+        '<p>Si Google no te deja elegir tu cuenta de educaand, abre la web en una pestaña de incógnito y entra desde allí.</p>' +
         '<p class="acc-como"><b>Chrome:</b> ⋮ › Nueva pestaña de incógnito<br><b>Safari:</b> pestañas › Privada</p>' +
-        '<button type="button" id="acc-copiar">Copiar el enlace de la web</button></div></div>';
+        '<button type="button" id="acc-copiar">Copiar el enlace de la web</button></details>';
       const cp = $('#acc-copiar');
       if (cp) cp.onclick = async () => { try { await navigator.clipboard.writeText(location.href.split('#')[0]); cp.textContent = 'Enlace copiado: pégalo en la pestaña de incógnito'; } catch (e) { cp.textContent = location.href.split('#')[0]; } };
       const g = caja.querySelector('.acc-google');
