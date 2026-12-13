@@ -228,6 +228,11 @@
     resultado(res);
   }
 
+  /* [A-9] App instalable: registra el service worker (no guarda caché) */
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    navigator.serviceWorker.register(WEB + 'sw.js', { scope: WEB }).catch(() => {});
+  }
+
   /* [A-7] Arranque */
   document.addEventListener('DOMContentLoaded', () => {
     const vuelta = leerVuelta();
