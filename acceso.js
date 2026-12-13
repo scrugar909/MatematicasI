@@ -13,7 +13,7 @@
 (function () {
   'use strict';
   /* [A-1] CONFIGURACIÓN */
-  const URL_ACCESO = 'https://script.google.com/a/macros/g.educaand.es/s/AKfycbz9JLaW987Boq8ljx3N6lwtqci1qCvH5rqXUaa9SCTBxFGqRZj7eJSNAM5KIWKaBZY/exec';   // implantación «Acceso alumnado» (solo usuarios de g.educaand.es)
+  const URL_ACCESO = 'https://script.google.com/macros/s/AKfycbz9JLaW987Boq8ljx3N6lwtqci1qCvH5rqXUaa9SCTBxFGqRZj7eJSNAM5KIWKaBZY/exec';   // implantación «Acceso alumnado» (Cualquier usuario con una cuenta de Google)
   const URL_SCRIPT = 'https://script.google.com/macros/s/AKfycbyxNDhpEY6hywjTMVfssjZwNndqzP5QV7XvXXj9btRvYWYHKQg4fJMjuKLI-JkFpy6d/exec';   // implantación «Respuestas» (Quién tiene acceso: Cualquier usuario)
   const EMAIL = 'scrugar909@g.educaand.es';
   const CLIENT_ID = '594201281818-avdkom32fm6lfp4epodtd3u0mrtnajm2.apps.googleusercontent.com';   // ID de cliente del PRA: solo para cuentas EXTERNAS (Gmail)
@@ -81,16 +81,16 @@
         '<details class="acc-aviso"><summary><svg class="acc-incog" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 27h36l-4-15c-1-3-4-4-7-3l-7 3-7-3c-3-1-6 0-7 3z" fill="currentColor"/><rect x="6" y="27" width="52" height="5" rx="2.5" fill="currentColor"/><circle cx="21" cy="45" r="8" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="43" cy="45" r="8" fill="none" stroke="currentColor" stroke-width="4"/><path d="M29 44c2-2 4-2 6 0" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg><span>¿Problemas para entrar? Usa una <b>pestaña de incógnito</b></span></summary>' +
         '<p>Si Google no te deja elegir tu cuenta de educaand, abre la web en una pestaña de incógnito y entra desde allí.</p>' +
         '<p class="acc-como"><b>Chrome:</b> ⋮ › Nueva pestaña de incógnito<br><b>Safari:</b> pestañas › Privada</p>' +
-        '<button type="button" id="acc-copiar">Copiar el enlace de la web</button></details>' +
-        '<details class="acc-ext" id="acc-ext"><summary>¿No tienes cuenta de educaand? <b>Entra con otra cuenta de Google</b></summary>' +
-        '<p>Solo para personas que el profesor haya añadido a la lista con su cuenta de Google.</p>' +
-        '<div class="gbtn" id="acc-gbtn"></div><p class="err" id="acc-err" hidden></p></details>';
+        '<button type="button" id="acc-copiar">Copiar el enlace de la web</button></details>';
       const cp = $('#acc-copiar');
       if (cp) cp.onclick = async () => { try { await navigator.clipboard.writeText(location.href.split('#')[0]); cp.textContent = 'Enlace copiado: pégalo en la pestaña de incógnito'; } catch (e) { cp.textContent = location.href.split('#')[0]; } };
-      const ext = $('#acc-ext');
-      if (ext) ext.addEventListener('toggle', () => { if (ext.open) { cargarGoogle(); iniciarGoogle(0); } });
       const g = caja.querySelector('.acc-google');
       if (g) g.addEventListener('click', () => { const e = $('#acc-espera'); if (e) e.hidden = false; g.style.opacity = '.6'; });
+    } else if (tipo === 'externa') {
+      caja.innerHTML = '<h2>Confirma tu cuenta</h2><p>Has elegido una cuenta que no es de educaand. Pulsa el botón y elige <b>la misma cuenta</b> para confirmarla.</p>' +
+        '<div class="gbtn" id="acc-gbtn"></div><p class="err" id="acc-err" hidden></p>' +
+        '<p class="acc-nota">Solo pueden entrar las cuentas que el profesor haya añadido a la lista. ¿Te has equivocado de cuenta? <a href="' + esc(location.href.split('#')[0]) + '">Volver a empezar</a></p>';
+      cargarGoogle(); iniciarGoogle(0);
     } else if (tipo === 'espera') {
       caja.innerHTML = '<h2>Comprobando tu acceso…</h2><p>Puede tardar unos segundos.</p>';
     } else {
@@ -139,7 +139,7 @@
   function resultado(res) {
     if (res.paso === 'caducado') return pantalla('denegado', 'Vuelve a entrar', 'El enlace de entrada ha caducado (o la hora del móvil no es correcta). Pulsa el botón y entra otra vez.');
     if (res.paso === 'lectura') return pantalla('denegado', 'No se ha podido entrar', 'No se han podido leer los datos de entrada. Vuelve a intentarlo; si se repite, abre la web en Chrome (no dentro de otra aplicación).');
-    if (res.paso === 'cuenta') return pantalla('denegado', 'No se ha podido entrar', 'Google no ha dado tu cuenta. Abre la web en una ventana de incógnito, entra solo con tu cuenta de educaand y vuelve a intentarlo.');
+    if (res.paso === 'cuenta') return pantalla('externa');   // cuenta de fuera de educaand: se confirma con «Iniciar sesión con Google»
     if (!res.ok) {
       if (res.paso === 'alumnado') return pantalla('denegado', 'Cuenta no autorizada', 'Tu cuenta (' + res.email + ') no figura en la lista del alumnado de Matemáticas I. Si crees que es un error, díselo a tu profesor o escribe a ' + EMAIL + '.');
       if (res.paso === 'token') return pantalla('denegado', 'No se ha podido entrar', 'No se ha podido verificar tu cuenta de Google (' + (res.motivo || 'error') + '). Inténtalo de nuevo.');
