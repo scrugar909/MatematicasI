@@ -6,7 +6,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#ffffff"><meta name="apple-mobile-web-app-title" content="Mates I"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap">
-<link rel="stylesheet" href="estilo.css"><link rel="stylesheet" href="cabecera.css?v=7"><script src="acceso.js?v=23"></script><script src="medallas.js?v=1"></script>
+<link rel="stylesheet" href="estilo.css"><link rel="stylesheet" href="cabecera.css?v=8"><script src="acceso.js?v=24"></script><script src="medallas.js?v=1"></script>
 </head>
 <body>
 <div id="cab"><div class="cab-in"><a class="cab-logo" href="./"><img src="img/ies.png?v=4" alt="IES Fuente de la Peña" width="52" height="52"></a><div class="cab-txt"><div class="cab-ruta">IES Fuente de la Peña · 1.º de Bachillerato</div><div class="cab-tit">Matemáticas I</div></div><div id="cab-usr"></div><img class="cab-yo" src="img/sc.png?v=4" alt="Logotipo SC" width="52" height="52"></div></div>
@@ -28,6 +28,31 @@
 #dlg-app .bt{display:flex;gap:10px;justify-content:flex-end;margin-top:12px}#dlg-app button{min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font:inherit;font-weight:700;cursor:pointer}
 #dlg-app button.pri{background:var(--blue);border-color:var(--blue);color:#fff}#dlg-app button[hidden]{display:none}
 </style>
+<style>
+#rec-info{display:flex;align-items:center;gap:12px;width:100%;margin:18px 0 0;padding:12px 16px;border-radius:14px;border:1.5px solid #e9c46a;background:#fff8e1;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+#rec-info svg{flex:none}#rec-info b{display:block;font:700 17px "Space Grotesk",sans-serif;color:#5a4200}#rec-info span{font-size:14px;color:var(--soft)}
+#dlg-rec{max-width:min(520px,92vw);border:1.5px solid var(--line);border-radius:14px;padding:20px;background:var(--card);color:var(--ink)}
+#dlg-rec::backdrop{background:rgba(20,33,61,.45)}#dlg-rec h2{margin:0 0 10px;font-size:22px}#dlg-rec p,#dlg-rec li{font-size:15px}
+#dlg-rec .tmed{width:100%;border-collapse:collapse;margin:6px 0 10px;font-size:15px}#dlg-rec .tmed th,#dlg-rec .tmed td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}#dlg-rec .tmed td:last-child,#dlg-rec .tmed th:last-child{text-align:right;white-space:nowrap}
+#dlg-rec .meds{display:flex;justify-content:center;gap:10px;margin:4px 0 8px}
+#dlg-rec #rec-abiertos{background:#f0f4ff;border-radius:10px;padding:8px 12px}#dlg-rec #rec-abiertos:empty{display:none}
+#dlg-rec button{min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--blue);background:var(--blue);color:#fff;font:inherit;font-weight:700;cursor:pointer;display:block;margin-left:auto}
+</style>
+<button id="rec-info" type="button"><span id="rec-ico"></span><div><b>Modo recompensas: cómo funciona</b><span>Medallas de bronce, plata y oro que suben tu nota. Los temas abiertos llevan su distintivo.</span></div></button>
+<dialog id="dlg-rec" aria-labelledby="rec-tit"><h2 id="rec-tit">🏅 ¿Cómo funcionan las medallas?</h2>
+<div class="meds" id="rec-meds"></div>
+<p>En cada tema, mientras el profesor tenga abiertas las recompensas, el repaso tiene un <b>modo recompensa</b>: un test con <b>todas las preguntas del tema</b>. Puedes hacerlo <b>una vez al día</b>.</p>
+<table class="tmed"><tr><th>Medalla</th><th>Acierto</th><th>Premio</th></tr>
+<tr><td>🥉 Bronce</td><td>≥ 50 %</td><td>+0,25</td></tr>
+<tr><td>🥈 Plata</td><td>≥ 80 %</td><td>+0,5</td></tr>
+<tr><td>🥇 Oro</td><td>≥ 90 %</td><td>+0,75</td></tr></table>
+<ul><li>Cuenta tu <b>mejor medalla</b> de todos los días. No se suman: el oro son +0,75 en total.</li>
+<li>El porcentaje se calcula sobre <b>todas</b> las preguntas: si lo dejas a medias, las que falten cuentan como falladas.</li>
+<li>Puedes repasar en modo libre todas las veces que quieras, antes o después de tu intento.</li>
+<li>Tienes que haber entrado con tu cuenta de educaand para que quede registrado.</li>
+<li>Tus medallas, en <b>🏅 Mi progreso</b>.</li></ul>
+<p id="rec-abiertos"></p>
+<button type="button" id="rec-cerrar">Entendido</button></dialog>
 <button id="instalar" type="button" hidden><img src="icons/apple-touch-icon.png" alt=""><div><b>📲 Instalar la app</b><span>Ten Matemáticas I en tu móvil, con su icono, como una aplicación más.</span></div></button>
 <dialog id="dlg-app" aria-labelledby="app-tit">
  <div class="cab"><img src="icons/apple-touch-icon.png" alt=""><div><h2 id="app-tit">Instalar la app</h2><p style="margin:2px 0 0;color:var(--soft)">Aparecerá en tu pantalla de inicio con este icono.</p></div></div>
@@ -42,13 +67,25 @@
 <script>
 {
 // Distintivo de medalla en los temas que tienen abiertas las recompensas (según las fechas del profesor)
+const dRec=document.getElementById('dlg-rec'),abreRec=()=>{dRec.showModal();dRec.scrollTop=0};
+document.getElementById('rec-ico').innerHTML=medallaSVG('Oro',44);
+document.getElementById('rec-meds').innerHTML=medallaSVG('Bronce',48)+medallaSVG('Plata',48)+medallaSVG('Oro',48);
+document.getElementById('rec-info').onclick=abreRec;
+document.getElementById('rec-cerrar').onclick=()=>dRec.close();
 document.addEventListener('mates:sesion',()=>{
   if(!(window.MatesI&&MatesI.sesion()))return;
-  document.querySelectorAll('.item[data-tema]').forEach(a=>{
+  const abiertos=[];
+  Promise.all([...document.querySelectorAll('.item[data-tema]')].map(a=>
     MatesI.post('estado',{tema:a.dataset.tema,titulo:a.dataset.titulo}).then(e=>{
       if(!e||!e.ok||!e.abierto||a.querySelector('.rec'))return;
-      a.insertAdjacentHTML('beforeend','<span class="rec" title="Recompensas abiertas hasta el '+e.cierre.split('-').reverse().join('/')+'">'+medallaSVG(e.medalla||'Oro',22)+(e.medalla?'Tu '+e.medalla.toLowerCase():'Recompensas')+'</span>');
-    });
+      const hasta=e.cierre.split('-').reverse().join('/');
+      abiertos.push('<b>'+a.dataset.titulo+'</b>: hasta el '+hasta);
+      a.insertAdjacentHTML('beforeend','<span class="rec" title="Recompensas abiertas hasta el '+hasta+'">'+medallaSVG(e.medalla||'Oro',22)+(e.medalla?'Tu '+e.medalla.toLowerCase():'Recompensas')+'</span>');
+    }).catch(()=>{}))).then(()=>{
+    if(!abiertos.length)return;
+    document.getElementById('rec-abiertos').innerHTML='Recompensas abiertas ahora → '+abiertos.join(' · ');
+    // La explicación se abre sola una vez por sesión si hay algún tema con recompensas abiertas
+    try{const k='mates1_ayuda_rec_'+((MatesI.sesion()||{}).sesion||'');if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');if(!dRec.open)abreRec()}}catch(e){}
   });
 });
 }

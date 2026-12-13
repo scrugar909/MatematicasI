@@ -69,7 +69,8 @@
      Con ?selector=0 en la dirección se entra directamente, sin selector (por si algún día diera problemas). */
   const SELECTOR = !/[?&]selector=0\b/.test(location.search);
   function enlaceEntrar() {
-    const destino = URL_ACCESO + '?volver=' + encodeURIComponent(location.href.split('#')[0]);
+    // Tras entrar se vuelve SIEMPRE a la portada (menú principal), sea cual sea la página de partida
+    const destino = URL_ACCESO + '?volver=' + encodeURIComponent(WEB);
     return SELECTOR ? 'https://accounts.google.com/AccountChooser?continue=' + encodeURIComponent(destino) : destino;
   }
 
@@ -112,9 +113,8 @@
     const enMiProgreso = /\/mi-progreso\/(index\.html)?$/.test(location.pathname);
     const prog = enMiProgreso ? '' : '<a class="acc-prog" href="' + esc(WEB + 'mi-progreso/') + '" title="Mi progreso">🏅<span> Mi progreso</span></a>';
     // 🏠 Vuelta a la portada (los temas), en todas las páginas menos la propia portada
-    const enPortada = /\/MatematicasI\/(index\.html)?$/.test(location.pathname);
-    const casa = enPortada ? '' : '<a class="acc-home" href="' + esc(WEB) + '" title="Temas (inicio)" aria-label="Temas (inicio)">🏠</a>';
-    const html = '<span>Hola, ' + esc(SESION.nombre || SESION.email) + (SESION.grupo ? '<span class="grp"> · ' + esc(SESION.grupo) + '</span>' : '') + '</span><span class="acc-bot">' + prog + panel + '<button type="button">Salir</button></span>';
+    const casa = '<a class="acc-home" href="' + esc(WEB) + '" title="Temas (inicio)" aria-label="Temas (inicio)">🏠</a>';
+    const html = '<span>Hola, ' + esc(SESION.nombre || SESION.email) + (SESION.grupo ? '<span class="grp"> · ' + esc(SESION.grupo) + '</span>' : '') + '</span><span class="acc-bot">' + casa + prog + panel + '<button type="button">Salir</button></span>';
     const u = $('#cab-usr');   // si la página tiene cabecera, el saludo va en ella
     if (u) { u.innerHTML = html; u.querySelector('button').onclick = salir; return; }
     if ($('#acc-barra')) return;
@@ -160,6 +160,8 @@
     }
     SESION = { email: String(res.email || '').toLowerCase(), nombre: res.nombre || '', grupo: res.grupo || '', sesion: res.sesion || '', a: 0, e: 0, hasta: Date.now() + HORAS_SESION * 3600e3 };
     try { sessionStorage.setItem(CLAVE, JSON.stringify(SESION)); } catch (e) {}
+    // Recién entrado desde otra página (p. ej. con «Iniciar sesión con Google»): al menú principal
+    if (!/\/MatematicasI\/(index\.html)?$/.test(location.pathname)) { location.replace(WEB); return; }
     const caja = $('#acc'); if (caja) caja.remove();
     root.classList.remove('acc-bloq');
     barra();
