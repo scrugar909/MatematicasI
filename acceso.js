@@ -143,6 +143,7 @@
     const caja = $('#acc'); if (caja) caja.remove();
     root.classList.remove('acc-bloq');
     barra();
+    document.dispatchEvent(new Event('mates:sesion'));
   }
 
   /* [A-8] Registro de respuestas de los repasos: MatesI.anota(true|false)
@@ -157,6 +158,13 @@
       .catch(() => {});
   }
   window.MatesI = {
+    /* Datos de la sesión (o null) y envío genérico al script (implantación «Respuestas»). */
+    sesion() { return SESION && SESION.sesion ? { nombre: SESION.nombre, grupo: SESION.grupo, sesion: SESION.sesion } : null; },
+    post(accion, datos) {
+      if (!SESION || !SESION.sesion) return Promise.resolve({ ok: false, motivo: 'Sin sesión.' });
+      return fetch(URL_SCRIPT, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ accion: accion, sesion: SESION.sesion }, datos)) })
+        .then((r) => r.text()).then((t) => JSON.parse(t)).catch(() => ({ ok: false, motivo: 'No se ha podido conectar con el servidor.' }));
+    },
     anota(bien) {
       if (!SESION || !SESION.sesion) return;   // sin sesión registrada no se anota nada
       if (bien) SESION.a++; else SESION.e++;
@@ -173,7 +181,7 @@
   document.addEventListener('DOMContentLoaded', () => {
     const vuelta = leerVuelta();
     if (vuelta) resultado(vuelta);
-    else if (SESION) barra();
+    else if (SESION) { barra(); setTimeout(() => document.dispatchEvent(new Event('mates:sesion')), 0); }
     else pantalla('login');
   });
 })();

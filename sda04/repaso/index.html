@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Repaso SdA 04</title>
 <meta name="claude:search" content="Entrenamiento interactivo de preguntas de opción múltiple tipo Plickers de repaso de la SdA 04, vectores en el plano (Matemáticas I, 1.º de Bachillerato), clasificadas por temáticas. El alumnado marca las temáticas que quiere repasar, lee cada enunciado, puede tachar opciones, pide una pista de lectura que resalta las palabras clave y, al responder, ve por qué cada opción es correcta o no. Aspecto de hoja cuadriculada con corrección en tinta roja.">
@@ -14,8 +15,8 @@
    PICTURE: la tarjeta de la pregunta con sus 4 opciones A–D es la pieza central.
    COLOUR and TYPE: papel blanco cuadriculado, tinta azul de bolígrafo, rojo de corrección; Atkinson Hyperlegible para leer bien.
    LAYOUT: una columna de lectura; filtros arriba, tarjeta, pie con progreso. */
-:root{color-scheme:light dark;--bg:light-dark(#fbfcfe,#121722);--grid:light-dark(#e3ebf5,#1c2433);--card:light-dark(#ffffff,#1a2130);--ink:light-dark(#14213d,#e7ecf5);--soft:light-dark(#53607a,#9aa6bd);--blue:light-dark(#1f4fd1,#7ea2ff);--red:light-dark(#d1242f,#ff6b72);--ok:light-dark(#0f7a4a,#4fd39a);--mark:light-dark(#fff1a8,#5a4b00);--line:light-dark(#d4dceb,#2c3649)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#fbfcfe;--grid:#e3ebf5;--card:#ffffff;--ink:#14213d;--soft:#53607a;--blue:#1f4fd1;--red:#d1242f;--ok:#0f7a4a;--mark:#fff1a8;--line:#d4dceb}
+:root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;min-height:100vh}
 h1,h2,.num{font-family:"Space Grotesk",system-ui,sans-serif}
@@ -24,7 +25,7 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .wrap{max-width:760px;margin:0 auto;padding:clamp(18px,4vw,40px) max(4vw,14px) 60px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="../../cabecera.css?v=4"><script src="../../acceso.js?v=13"></script>
+<link rel="stylesheet" href="../../cabecera.css?v=4"><script src="../../acceso.js?v=14"></script>
 </head>
 <body>
 <div id="cab"><div class="cab-in"><a class="cab-logo" href="../../"><img src="../../img/ies.png?v=4" alt="IES Fuente de la Peña" width="52" height="52"></a><div class="cab-txt"><div class="cab-ruta"><a href="../../">Matemáticas I</a> › <a href="../">SdA 04 · Vectores y rectas</a></div><div class="cab-tit">Repaso</div></div><div id="cab-usr"></div><img class="cab-yo" src="../../img/sc.png?v=4" alt="Logotipo SC" width="52" height="52"></div></div>
@@ -44,7 +45,7 @@ header p{margin:0 0 16px;color:var(--soft);max-width:62ch}
 .blq summary::-webkit-details-marker{display:none}
 .blq summary .tb{flex:1}
 .blq summary .cnt{font:400 14px "Atkinson Hyperlegible",sans-serif;color:var(--soft);text-transform:none}
-.blq summary::after{content:"▸";color:var(--soft);transition:transform .2s}
+.blq summary::after{content:"▸";color:var(--soft);font-size:26px;line-height:1;width:22px;text-align:center;transition:transform .2s}
 .blq[open] summary::after{transform:rotate(90deg)}
 .blq[open] summary{border-bottom:1.5px dashed var(--line)}
 .cbx{flex:none;width:44px;height:44px;display:grid;place-items:center;background:none;border:0;padding:0}
@@ -63,12 +64,39 @@ header p{margin:0 0 16px;color:var(--soft);max-width:62ch}
 #resumen[hidden]{display:none}
 #rtxt{flex:1;color:var(--soft)}#rtxt b{color:var(--ink)}
 #card,#panel{scroll-margin-top:84px}
+#premios{margin:0 0 16px;padding:14px 16px;border-radius:14px;background:#fff8e1;border:1.5px solid #e9c46a;color:#3d2c00}
+#premios[hidden]{display:none}
+#premios .ph{display:flex;align-items:center;gap:8px;margin:0 0 6px;font:700 18px "Space Grotesk",system-ui,sans-serif}
+#premios .ph span{flex:1}
+#premios p{margin:4px 0;font-size:15px}
+#premios .med{font-size:16px}
+#premios .btn{margin-top:8px;width:100%;margin-left:0}
+#premios .btn.oro{background:#b07f00;border-color:#b07f00;color:#fff}
+#premios .ayuda{border-color:#b07f00;color:#b07f00}
+#dlg-medallas{max-width:min(520px,92vw);border:1.5px solid var(--line);border-radius:14px;padding:20px;background:var(--card);color:var(--ink)}
+#dlg-medallas::backdrop{background:rgba(20,33,61,.45)}
+#dlg-medallas h2{margin:0 0 10px;font-size:22px}#dlg-medallas p,#dlg-medallas li{font-size:15px}
+.tmed{width:100%;border-collapse:collapse;margin:6px 0 10px;font-size:15px}.tmed th,.tmed td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}.tmed td:last-child,.tmed th:last-child{text-align:right;white-space:nowrap}
+.top .rec{color:#b07f00;font-weight:700}
 #dlg-ayuda{max-width:min(520px,92vw);border:1.5px solid var(--line);border-radius:14px;padding:20px;background:var(--card);color:var(--ink)}
 #dlg-ayuda::backdrop{background:rgba(20,33,61,.45)}
 #dlg-ayuda h2{margin:0 0 10px;font-size:22px}
 #dlg-ayuda p{margin:0 0 16px}
 .vacio{padding:26px 18px;color:var(--soft)}
 </style>
+<section id="premios" hidden aria-live="polite"></section>
+<dialog id="dlg-medallas" aria-labelledby="dlg-med-tit"><h2 id="dlg-med-tit">🏅 ¿Cómo funcionan las medallas?</h2>
+<p>El <b>modo recompensa</b> es un test con <b>todas las preguntas del tema</b>. Puedes hacerlo <b>una vez al día</b>, mientras el tema esté abierto para recompensas.</p>
+<table class="tmed"><tr><th>Medalla</th><th>Acierto</th><th>Premio</th></tr>
+<tr><td>🥉 Bronce</td><td>≥ 50 %</td><td>+0,25</td></tr>
+<tr><td>🥈 Plata</td><td>≥ 80 %</td><td>+0,5</td></tr>
+<tr><td>🥇 Oro</td><td>≥ 90 %</td><td>+0,75</td></tr></table>
+<ul><li>Cuenta tu <b>mejor medalla</b> de todos los días. No se suman: el oro son +0,75 en total.</li>
+<li>El porcentaje se calcula sobre <b>todas</b> las preguntas: si lo dejas a medias, las que falten cuentan como falladas.</li>
+<li>Puedes repasar en modo libre todas las veces que quieras, antes o después de tu intento.</li>
+<li>Tienes que haber entrado con tu cuenta de educaand para que quede registrado.</li></ul>
+<p id="med-plazo"></p>
+<button class="btn pri" id="cerrar-medallas">Entendido</button></dialog>
 <header id="panel">
  <div id="abierto">
   <p class="intro"><span>Marca las temáticas que quieres repasar: sus preguntas se añaden al montón.</span><button class="ayuda" id="ayuda" aria-label="Cómo repasar" title="Cómo repasar">?</button></p>
@@ -419,17 +447,64 @@ F.proy=`<svg viewBox="0 0 320 180" role="img" aria-label="Vectores u y v con el 
 <text class="sol" x="115" y="155" fill="var(--red)" font-size="14" font-weight="700" text-anchor="middle">proy &lt; 0</text>
 <text class="sol" x="115" y="172" fill="var(--red)" font-size="12" text-anchor="middle">la sombra cae hacia el otro lado</text></svg>`;
 const $=id=>document.getElementById(id);
-const esc=s=>s;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let ultima=-1,sel=new Set(),lista=[],i=0,aciertos=0,fallos=[],resp=false,orden=[],repite=false;
 const mezcla=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
 const tex=el=>{try{renderMathInElement(el,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false})}catch(e){}};
+
+/* ===== Modo recompensa e historial de tests (script 1.07) ===== */
+const TEMA='SdA04',TITULO='Vectores y rectas';
+{const cuenta={};Q.forEach(q=>{cuenta[q.s]=(cuenta[q.s]||0)+1;q.id=q.s+'-'+cuenta[q.s]})}
+let TEST=null,ESTADO=null;
+const uid=()=>{try{return crypto.randomUUID()}catch(e){return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)})}};
+const fecha=d=>d?d.split('-').reverse().join('/'):'';
+const EMO={Oro:'🥇',Plata:'🥈',Bronce:'🥉'};
+const pcTxt=x=>Math.round(x*100)+' %';
+function premios(){
+  const box=$('premios'),S0=window.MatesI&&MatesI.sesion();
+  if(!S0){box.hidden=true;return}
+  box.hidden=false;
+  const e=ESTADO;
+  let html='<div class="ph"><span>🏅 Modo recompensa</span><button class="ayuda" id="ayuda-med" aria-label="Cómo funcionan las medallas" title="Cómo funcionan las medallas">?</button></div>';
+  if(!e){html+='<p>Cargando tus medallas…</p>'}
+  else if(!e.ok){html+=`<p>No se ha podido consultar tu estado (${esc(e.motivo||'')}).</p><button class="btn" id="rec-reintentar">Reintentar</button>`}
+  else{
+    html+=e.medalla?`<p class="med">Tu mejor resultado: <b>${EMO[e.medalla]} ${e.medalla}</b> (${pcTxt(e.mejorPc)}) → <b>+${String(e.premio).replace('.',',')}</b></p>`
+      :`<p class="med">${e.intentos?`Tu mejor resultado: ${pcTxt(e.mejorPc)}. Aún sin medalla.`:'Aún no tienes medalla en este tema.'}</p>`;
+    if(!e.abierto)html+=`<p>${e.apertura?`Las recompensas de este tema están cerradas (abiertas del ${fecha(e.apertura)} al ${fecha(e.cierre)}).`:'Las recompensas de este tema todavía no están abiertas.'}</p>`;
+    else if(e.hoyHecho)html+=`<p>✔ Ya has hecho tu intento de hoy. Vuelve mañana para mejorar tu medalla (hasta el ${fecha(e.cierre)}).</p>`;
+    else html+=`<p>Hoy tienes <b>1 intento</b> con las ${Q.length} preguntas del tema. Abierto hasta el ${fecha(e.cierre)}.</p><button class="btn oro" id="rec-go">Hacer mi intento de hoy</button>`;
+  }
+  box.innerHTML=html;
+  const pz=$('med-plazo');if(pz)pz.textContent=e&&e.ok&&e.apertura?`Este tema está abierto para recompensas del ${fecha(e.apertura)} al ${fecha(e.cierre)}.`:'';
+}
+function cargaEstado(){
+  if(!(window.MatesI&&MatesI.sesion())){premios();return}
+  ESTADO=null;premios();
+  MatesI.post('estado',{tema:TEMA,titulo:TITULO,preguntas:Q.length}).then(r=>{ESTADO=r;premios()});
+}
+document.addEventListener('mates:sesion',cargaEstado);
+function enviaTest(){
+  if(!TEST||!window.MatesI)return;
+  MatesI.post('test',{test:{id:TEST.id,tema:TEMA,modo:TEST.modo,tematicas:TEST.tematicas,total:TEST.total,a:TEST.a,e:TEST.e,falladas:TEST.f.join(', ')}}).then(r=>{if(r&&r.ok&&TEST&&TEST.modo==='Recompensa')TEST.res=r});
+}
+async function empezarRecompensa(){
+  const b=$('rec-go');if(b){b.disabled=true;b.textContent='Preparando tu intento…'}
+  const r=await MatesI.post('recompensa',{tema:TEMA,titulo:TITULO,preguntas:Q.length,tematicas:'Todas'});
+  if(!r.ok){ESTADO=Object.assign({},ESTADO||{},{ok:true});premios();$('premios').insertAdjacentHTML('beforeend',`<p><b>${esc(r.motivo||'No se ha podido empezar.')}</b></p>`);return}
+  sel=new Set(Object.keys(S).filter(k=>Q.some(q=>q.s===k)));filtros();
+  empezar(Q,'Recompensa',r.test);
+  plegar(true);$('panel').scrollIntoView({behavior:'smooth',block:'start'});
+  ESTADO=Object.assign({},ESTADO,{hoyHecho:true});premios();
+}
 
 function filtros(){
   const conP=Object.keys(S).filter(k=>Q.some(q=>q.s===k));
   $('filtros').innerHTML=Object.entries(B).map(([b,nb])=>{
     const ks=conP.filter(k=>k.split('.')[0]===b);if(!ks.length)return'';
     const n=ks.filter(k=>sel.has(k)).length,est=n===ks.length?'si':n?'medio':'no';
-    return `<details class="blq" data-b="${b}"${ABIERTO[b]?' open':''}><summary><button class="cbx ${est}" data-bq="${b}" aria-label="Marcar o desmarcar todo el apartado ${b}"><i></i></button><span class="tb">${b}. ${nb}</span><span class="cnt">${n}/${ks.length}</span></summary>`+
+    const np=k=>Q.filter(q=>q.s===k).length,tot=ks.reduce((s,k)=>s+np(k),0),mar=ks.filter(k=>sel.has(k)).reduce((s,k)=>s+np(k),0);
+    return `<details class="blq" data-b="${b}"${ABIERTO[b]?' open':''}><summary><button class="cbx ${est}" data-bq="${b}" aria-label="Marcar o desmarcar todo el apartado ${b}"><i></i></button><span class="tb">${b}. ${nb}</span><span class="cnt">${mar}/${tot} preg.</span></summary>`+
       ks.map(k=>`<button class="fila" data-f="${k}" aria-pressed="${sel.has(k)}" title="${S[k]}"><i></i><b>${k}</b><span class="nm">${C[k]||S[k]}</span><small>${Q.filter(q=>q.s===k).length}</small></button>`).join('')+'</details>';
   }).join('');
   const n=actuales().length;
@@ -438,11 +513,15 @@ function filtros(){
 }
 function plegar(si){ // al empezar, el panel se reduce a una línea para que la pregunta quede a la vista
   $('abierto').hidden=si;$('resumen').hidden=!si;
-  if(si){const ks=[...sel].sort();$('rtxt').innerHTML=`Repasando: <b>${ks.join(', ')}</b> · ${actuales().length} preguntas`}
+  if(si){const ks=[...sel].sort();$('rtxt').innerHTML=TEST&&TEST.modo==='Recompensa'?`🏅 <b>Modo recompensa</b> · ${TEST.total} preguntas · si lo dejas a medias, las que falten cuentan como falladas`:`Repasando: <b>${ks.join(', ')}</b> · ${actuales().length} preguntas`}
+  $('cambiar').textContent=TEST&&TEST.modo==='Recompensa'?'Abandonar':'Cambiar';
 }
-function empezar(qs,rep){
-  repite=!!rep; // «Repetir las falladas» no cuenta en el registro (solo el primer intento)
-  lista=$('mix').checked?mezcla(qs):qs.slice();i=0;aciertos=0;fallos=[];pinta();
+function empezar(qs,modo,id){
+  modo=modo||'Libre';
+  repite=modo==='Repetir falladas'; // «Repetir las falladas» no cuenta en el registro de la sesión (solo el primer intento)
+  lista=(modo==='Recompensa'||$('mix').checked)?mezcla(qs):qs.slice();i=0;aciertos=0;fallos=[];
+  TEST={id:id||uid(),modo:modo,total:lista.length,a:0,e:0,f:[],tematicas:modo==='Recompensa'?'Todas':[...new Set(lista.map(q=>q.s))].sort().join(', ')};
+  pinta();
 }
 function pinta(){
   const q=lista[i];resp=false;
@@ -452,7 +531,7 @@ function pinta(){
   ultima=q._pos=orden.indexOf(ok);
   $('cont').innerHTML=`<span class="lg">Pregunta </span>${i+1}<span class="lg"> de </span><span class="sm">/</span>${lista.length}`;
   $('seccion').innerHTML=`${q.s} · <span class="lg">${S[q.s]}</span><span class="sm">${C[q.s]}</span>`;
-  $('marcador').textContent=`✔ ${aciertos}`;
+  $('marcador').innerHTML=(TEST&&TEST.modo==='Recompensa'?'<span class="rec">🏅</span> ':'')+`✔ ${aciertos}`;
   $('barra').style.width=(i/lista.length*100)+'%';
   const enun=q.q.replace(/\{\{(.+?)\}\}/g,'<span class="kw">$1</span>');
   $('cuerpo').innerHTML=`<div id="q"><div class="enun">${enun}</div>${q.fig?`<div class="dib">${F[q.fig]}</div>`:''}<div class="tip">${q.tip}</div>
@@ -466,6 +545,7 @@ function responde(k){
   const q=lista[i],bien=q.o[k].r==='ok';
   if(bien)aciertos++;else fallos.push(q);
   if(!repite&&window.MatesI)MatesI.anota(bien); // [acceso.js] envía aciertos/errores de la sesión a la hoja de control
+  if(TEST){if(bien)TEST.a++;else{TEST.e++;TEST.f.push(q.id)}enviaTest()} // [script 1.07] historial del test (pestaña Tests)
   const box=$('q');box.classList.add('done','lee');
   box.querySelectorAll('.opt').forEach(li=>{
     const j=+li.dataset.k,o=q.o[j];
@@ -482,6 +562,15 @@ function fin(){
   $('barra').style.width='100%';
   $('cont').textContent='Terminado';$('seccion').textContent='';
   const n=lista.length,nota=(aciertos/n*10).toFixed(1).replace('.',',');
+  if(TEST&&TEST.modo==='Recompensa'){
+    const pc=aciertos/n,m=pc>=.9?['Oro',.75]:pc>=.8?['Plata',.5]:pc>=.5?['Bronce',.25]:null;
+    const malas=[...new Set(fallos.map(q=>q.s))].sort();
+    $('cuerpo').innerHTML=`<div class="fin"><div class="big">${m?EMO[m[0]]:''} ${pcTxt(pc)}</div><h2>${m?`¡Medalla de ${m[0].toLowerCase()}! (+${String(m[1]).replace('.',',')})`:'Esta vez sin medalla'}</h2>
+    <p>Has acertado ${aciertos} de ${n}. ${m&&m[0]==='Oro'?'¡Enhorabuena!':'Mañana puedes volver a intentarlo para mejorar: cuenta tu mejor medalla.'}</p>
+    ${malas.length?`<p>Temáticas que conviene repasar en modo libre: <b>${malas.join(', ')}</b>.</p>`:''}
+    <div class="acts">${fallos.length?'<button class="btn pri" id="refallos">Repasar las falladas</button>':''}<button class="btn" id="otra-libre">Volver al repaso libre</button></div></div>`;
+    TEST=null;setTimeout(cargaEstado,1500);plegar(false);return;
+  }
   $('cuerpo').innerHTML=`<div class="fin"><div class="big">${aciertos}/${n}</div><h2>Nota: ${nota}</h2>
   ${fallos.length?`<p>Has fallado ${fallos.length}. Repítelas: esta vez lee el enunciado dos veces y tacha antes de responder.</p>`:'<p>Todas bien. Prueba con otras temáticas o repite en otro orden.</p>'}
   <div class="acts">${fallos.length?'<button class="btn pri" id="refallos">Repetir las falladas</button>':''}<button class="btn" id="otra">Empezar de nuevo</button></div></div>`;
@@ -496,14 +585,19 @@ document.addEventListener('click',e=>{
   if(t.dataset.f){sel.has(t.dataset.f)?sel.delete(t.dataset.f):sel.add(t.dataset.f);filtros();return}
   if(t.id==='ayuda'){$('dlg-ayuda').showModal();return}
   if(t.id==='cerrar-ayuda'){$('dlg-ayuda').close();return}
-  if(t.id==='cambiar'){plegar(false);$('panel').scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(t.id==='cambiar'){if(TEST&&TEST.modo==='Recompensa'){if(!$('cambiar').dataset.seguro){$('cambiar').dataset.seguro=1;$('cambiar').textContent='¿Seguro? Las que faltan cuentan como falladas. Pulsa otra vez';return}delete $('cambiar').dataset.seguro;fin();return}plegar(false);$('panel').scrollIntoView({behavior:'smooth',block:'start'});return}
   if(t.id==='all'||t.id==='none'){sel=new Set(t.id==='all'?Object.keys(S).filter(k=>Q.some(q=>q.s===k)):[]);filtros();return}
   if(t.id==='go'){empezar(actuales());plegar(true);$('panel').scrollIntoView({behavior:'smooth',block:'start'});return}
   if(t.dataset.x!==undefined&&!resp){t.closest('.opt').classList.toggle('tach');return}
   if(t.classList.contains('go')){responde(+t.dataset.k);return}
   if(t.id==='pista'){$('q').classList.toggle('lee');return}
   if(t.id==='sig'){i++;i<lista.length?pinta():fin();return}
-  if(t.id==='refallos'){empezar(fallos,true);return}
+  if(t.id==='refallos'){empezar(fallos,'Repetir falladas');return}
+  if(t.id==='otra-libre'){plegar(false);$('cuerpo').innerHTML='<p class="vacio">Marca arriba las temáticas que quieres repasar y pulsa «Empezar».</p>';$('cont').textContent='Sin empezar';$('panel').scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(t.id==='rec-go'){empezarRecompensa();return}
+  if(t.id==='rec-reintentar'){cargaEstado();return}
+  if(t.id==='ayuda-med'){$('dlg-medallas').showModal();return}
+  if(t.id==='cerrar-medallas'){$('dlg-medallas').close();return}
   if(t.id==='otra'){empezar(actuales());return}
 });
 document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('blq'))ABIERTO[d.dataset.b]=d.open},true);
