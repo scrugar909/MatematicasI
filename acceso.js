@@ -19,6 +19,7 @@
   const URL_ACCESO = 'https://script.google.com/a/macros/g.educaand.es/s/AKfycbz9JLaW987Boq8ljx3N6lwtqci1qCvH5rqXUaa9SCTBxFGqRZj7eJSNAM5KIWKaBZY/exec';
   const URL_SCRIPT = 'https://script.google.com/macros/s/AKfycbyxNDhpEY6hywjTMVfssjZwNndqzP5QV7XvXXj9btRvYWYHKQg4fJMjuKLI-JkFpy6d/exec';   // implantación «Respuestas» (Quién tiene acceso: Cualquier usuario)
   const EMAIL = 'scrugar909@g.educaand.es';
+  const WEB = 'https://scrugar909.github.io/MatematicasI/';
   const CLIENT_ID = '594201281818-avdkom32fm6lfp4epodtd3u0mrtnajm2.apps.googleusercontent.com';   // ID de cliente del PRA: solo para cuentas EXTERNAS (Gmail)
   const CLAVE = 'mates1_sesion';
   const HORAS_SESION = 1;
@@ -106,8 +107,11 @@
   function barra() {
     // Profesorado (Grupo «Profesor» en Alumnado): enlace al panel de control (el script vuelve a comprobar la cuenta)
     const esProfe = /^profesor/i.test(String(SESION.grupo || '').trim());
-    const panel = esProfe ? '<a class="acc-panel" href="' + esc(URL_ACCESO + '?panel=1') + '" target="_blank" rel="noopener">📊 Panel</a>' : '';
-    const html = '<span>Hola, ' + esc(SESION.nombre || SESION.email) + (SESION.grupo ? '<span class="grp"> · ' + esc(SESION.grupo) + '</span>' : '') + '</span><span class="acc-bot">' + panel + '<button type="button">Salir</button></span>';
+    const panel = esProfe ? '<a class="acc-panel" href="' + esc(URL_ACCESO + '?panel=1') + '" target="_blank" rel="noopener">📊<span> Panel</span></a>' : '';
+    // Todos: enlace a «Mi progreso» (medallas, tests y accesos), salvo en esa misma página
+    const enMiProgreso = /\/mi-progreso\/(index\.html)?$/.test(location.pathname);
+    const prog = enMiProgreso ? '' : '<a class="acc-prog" href="' + esc(WEB + 'mi-progreso/') + '" title="Mi progreso">🏅<span> Mi progreso</span></a>';
+    const html = '<span>Hola, ' + esc(SESION.nombre || SESION.email) + (SESION.grupo ? '<span class="grp"> · ' + esc(SESION.grupo) + '</span>' : '') + '</span><span class="acc-bot">' + prog + panel + '<button type="button">Salir</button></span>';
     const u = $('#cab-usr');   // si la página tiene cabecera, el saludo va en ella
     if (u) { u.innerHTML = html; u.querySelector('button').onclick = salir; return; }
     if ($('#acc-barra')) return;

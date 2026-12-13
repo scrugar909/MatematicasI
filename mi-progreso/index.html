@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi progreso · Matemáticas I</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="../estilo.css"><link rel="stylesheet" href="../cabecera.css?v=6"><script src="../acceso.js?v=21"></script><script src="../medallas.js?v=1"></script>
+<style>
+/* Panel del alumno «Mi progreso» (pensado para el móvil): medallas por tema, resumen, historial de tests y accesos */
+.wrap{max-width:560px}
+.carga{color:var(--soft);padding:30px 0;text-align:center}
+.tema{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px;text-align:center;box-shadow:0 10px 30px -22px rgba(20,33,61,.5)}
+.tema h2{font-size:20px;margin:0}.tema .tt{color:var(--soft);font-size:15px;margin:0 0 6px}
+.tema .grande{display:flex;justify-content:center;margin:4px 0}
+.tema .res{font-size:17px;margin:2px 0}.tema .res b{font-size:20px}
+.tema .info{color:var(--soft);font-size:14px;margin:6px 0 0}
+.escalera{display:flex;justify-content:center;gap:14px;margin:12px 0 4px}
+.escalera div{font-size:12px;color:var(--soft);line-height:1.2}.escalera div.no{opacity:.55}
+.resumen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 18px}
+.resumen div{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.resumen b{display:block;font:700 22px "Space Grotesk",sans-serif}.resumen span{font-size:12px;color:var(--soft)}
+h3{font:700 18px "Space Grotesk",sans-serif;margin:18px 0 8px}
+.test{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.test.rec{border-color:#e9c46a;background:#fffbef}
+.test .l1{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:14px;color:var(--soft)}
+.test .l2{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-top:2px}
+.test .l2 b{font:700 18px "Space Grotesk",sans-serif;white-space:nowrap}
+.test .tm{font-size:14px;color:var(--soft);margin-top:2px}
+.modo{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:1px 8px;border-radius:999px;background:#e8eefc;color:var(--blue)}
+.modo.Recompensa{background:#fff1cc;color:#8a6400}.modo.Repetir{background:#eef1f6;color:var(--soft)}
+details.acc{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:6px 12px}
+details.acc summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-weight:700}
+details.acc ul{margin:4px 0 8px;padding-left:18px;font-size:15px;color:var(--soft)}
+.mas{display:block;width:100%;min-height:44px;margin-top:4px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);font:inherit;color:var(--blue);cursor:pointer}
+</style>
+</head>
+<body>
+<div id="cab"><div class="cab-in"><a class="cab-logo" href="../"><img src="../img/ies.png?v=4" alt="IES Fuente de la Peña" width="52" height="52"></a><div class="cab-txt"><div class="cab-ruta"><a href="../">Matemáticas I</a></div><div class="cab-tit">Mi progreso</div></div><div id="cab-usr"></div><img class="cab-yo" src="../img/sc.png?v=4" alt="Logotipo SC" width="52" height="52"></div></div>
+<div class="wrap" id="app"><p class="carga">Cargando tu progreso…</p></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const f2=n=>n<10?'0'+n:''+n;
+const fecha=(ms,h)=>{if(!ms)return'—';const d=new Date(ms);return f2(d.getDate())+'/'+f2(d.getMonth()+1)+'/'+d.getFullYear()+(h?' · '+f2(d.getHours())+':'+f2(d.getMinutes()):'')};
+const dia=s=>s?s.split('-').reverse().join('/'):'';
+const pc=x=>Math.round(x*100)+' %';
+const EMO={Oro:'🥇',Plata:'🥈',Bronce:'🥉'};
+const NIV=[['Bronce',.5,'0,25'],['Plata',.8,'0,5'],['Oro',.9,'0,75']];
+let D=null,VER=10;
+function pinta(){
+  const ts=D.tests,hechos=ts.filter(t=>t.resp>0),media=hechos.length?hechos.reduce((s,t)=>s+t.a/Math.max(t.resp,1),0)/hechos.length:null;
+  let h=D.temas.map(t=>{
+    const sig=NIV.find(n=>!t.medalla||NIV.findIndex(x=>x[0]===t.medalla)<NIV.findIndex(x=>x[0]===n[0]));
+    const abierto=t.apertura&&t.cierre&&D.hoy>=t.apertura&&D.hoy<=t.cierre;
+    return `<section class="tema"><h2>${esc(t.tema)}</h2><p class="tt">${esc(t.titulo)}</p>
+    <div class="grande">${medallaSVG(t.medalla||null,150)}</div>
+    ${t.medalla?`<p class="res">Medalla de <b>${t.medalla.toLowerCase()}</b> · ${pc(t.mejorPc)}</p><p class="res">Recompensa: <b>+${String(t.premio).replace('.',',')}</b> en el examen</p>`
+      :`<p class="res">${t.intentos?`Tu mejor intento: <b>${pc(t.mejorPc)}</b>. Aún sin medalla.`:'Aún no has hecho ningún intento de recompensa.'}</p>`}
+    <div class="escalera">${NIV.map(n=>`<div class="${t.medalla&&NIV.findIndex(x=>x[0]===t.medalla)>=NIV.findIndex(x=>x[0]===n[0])?'':'no'}">${medallaSVG(t.medalla&&NIV.findIndex(x=>x[0]===t.medalla)>=NIV.findIndex(x=>x[0]===n[0])?n[0]:null,44)}<br>${n[0]}<br>≥ ${n[1]*100} %</div>`).join('')}</div>
+    <p class="info">${sig&&t.medalla!=='Oro'?`Siguiente: <b>${sig[0].toLowerCase()}</b> con el ${sig[1]*100} % o más. `:''}${abierto?`Recompensas abiertas hasta el ${dia(t.cierre)}.`:t.apertura?`Recompensas del ${dia(t.apertura)} al ${dia(t.cierre)}.`:'Recompensas todavía no abiertas.'} Intentos: ${t.intentos}.</p></section>`}).join('')||'<p class="carga">Todavía no hay temas con recompensas.</p>';
+  h+=`<div class="resumen"><div><b>${ts.length}</b><span>Tests</span></div><div><b>${media==null?'—':pc(media)}</b><span>Acierto medio</span></div><div><b>${D.accesos.length}</b><span>Accesos</span></div></div>`;
+  h+='<h3>Mis tests</h3>'+(ts.length?ts.slice(0,VER).map(t=>{const mo=t.modo.split(' ')[0];
+    return `<div class="test${t.modo==='Recompensa'?' rec':''}"><div class="l1"><span>${fecha(t.f,1)}</span><span class="modo ${mo}">${esc(t.modo)}</span></div>
+    <div class="l2"><span>${esc(t.tema)} · ${t.a} de ${t.n}${t.resp<t.n?` <small>(sin terminar)</small>`:''}</span><b>${pc(t.pc)}${t.medalla&&EMO[t.medalla]?' '+EMO[t.medalla]:''}</b></div>
+    <div class="tm">Temáticas: ${esc(t.tematicas||'—')}</div></div>`}).join('')+(ts.length>VER?`<button class="mas" id="mas">Ver más (${ts.length-VER})</button>`:''):'<p class="carga">Aún no has hecho ningún test.</p>');
+  h+=`<h3>Mis accesos</h3><details class="acc"><summary>Últimos ${Math.min(D.accesos.length,60)} accesos</summary><ul>${D.accesos.map(a=>`<li>${fecha(a,1)}</li>`).join('')}</ul></details>`;
+  $('app').innerHTML=`<p class="sub" style="margin-top:4px">${esc(String(D.alumno||'').split(',').reverse().join(' ').trim())}${D.grupo?' · '+esc(D.grupo):''}</p>`+h;
+}
+function carga(){
+  if(!(window.MatesI&&MatesI.sesion()))return;
+  MatesI.post('mipanel',{}).then(r=>{if(!r.ok){$('app').innerHTML=`<p class="carga">No se ha podido cargar tu progreso (${esc(r.motivo||'')}). <button class="mas" id="otra">Reintentar</button></p>`;return}D=r;pinta()});
+}
+document.addEventListener('mates:sesion',carga);
+document.addEventListener('click',e=>{if(e.target.id==='mas'){VER+=20;pinta()}if(e.target.id==='otra')carga()});
+}
+</script>
+</body></html>

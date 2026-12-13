@@ -3,13 +3,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SdA 04 · Vectores y rectas</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap">
-<link rel="stylesheet" href="../estilo.css"><link rel="stylesheet" href="../cabecera.css?v=5"><script src="../acceso.js?v=20"></script>
+<link rel="stylesheet" href="../estilo.css"><link rel="stylesheet" href="../cabecera.css?v=6"><script src="../acceso.js?v=21"></script><script src="../medallas.js?v=1"></script>
 </head>
 <body>
 <div id="cab"><div class="cab-in"><a class="cab-logo" href="../"><img src="../img/ies.png?v=4" alt="IES Fuente de la Peña" width="52" height="52"></a><div class="cab-txt"><div class="cab-ruta"><a href="../">Matemáticas I</a></div><div class="cab-tit">SdA 04 · Vectores y rectas</div></div><div id="cab-usr"></div><img class="cab-yo" src="../img/sc.png?v=4" alt="Logotipo SC" width="52" height="52"></div></div>
 <div class="wrap">
 <p class="sub">Geometría analítica del plano.</p>
+<style>
+#mitema{display:flex;align-items:center;gap:14px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px 16px;margin:0 0 18px;box-shadow:0 10px 30px -22px rgba(20,33,61,.5)}
+#mitema[hidden]{display:none}#mitema .tx{flex:1}#mitema b{font:700 18px "Space Grotesk",sans-serif}#mitema p{margin:2px 0;color:var(--soft);font-size:15px}#mitema a{color:var(--blue)}
+</style>
+<section id="mitema" hidden aria-live="polite"></section>
 <ul class="lista">
 <li><a class="item" href="repaso/"><span class="num">?</span><div><h2>Repaso SdA 04</h2><p>Preguntas de cuatro opciones, como las de Plickers. Elige las temáticas y practica.</p></div></a></li>
 </ul>
-</div></body></html>
+</div>
+<script>
+{
+// Medalla del alumno en este tema (si ha entrado): la mejor que tiene en el modo recompensa
+const TEMA='SdA04',TITULO='Vectores y rectas',box=document.getElementById('mitema');
+const pc=x=>Math.round(x*100)+' %',dia=s=>s?s.split('-').reverse().join('/'):'';
+document.addEventListener('mates:sesion',()=>{
+  if(!(window.MatesI&&MatesI.sesion()))return;
+  MatesI.post('estado',{tema:TEMA,titulo:TITULO}).then(e=>{
+    if(!e||!e.ok)return;
+    box.innerHTML=medallaSVG(e.medalla||null,76)+'<div class="tx">'+(e.medalla?'<b>Medalla de '+e.medalla.toLowerCase()+'</b><p>'+pc(e.mejorPc)+' · +'+String(e.premio).replace('.',',')+' en el examen</p>':'<b>'+(e.intentos?'Aún sin medalla ('+pc(e.mejorPc)+')':'Aún sin medalla')+'</b><p>Consíguela en el modo recompensa del repaso.</p>')+
+      '<p>'+(e.abierto?(e.hoyHecho?'Ya has hecho tu intento de hoy. ':'Hoy tienes 1 intento. ')+'Abierto hasta el '+dia(e.cierre)+'.':'Recompensas cerradas.')+' <a href="../mi-progreso/">Mi progreso</a></p></div>';
+    box.hidden=false;
+  });
+});
+}
+</script>
+</body></html>
