@@ -6,7 +6,7 @@
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"><link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#ffffff"><meta name="apple-mobile-web-app-title" content="Mates I"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap">
-<link rel="stylesheet" href="../estilo.css"><link rel="stylesheet" href="../cabecera.css?v=6"><script src="../acceso.js?v=22"></script><script src="../medallas.js?v=1"></script>
+<link rel="stylesheet" href="../estilo.css"><link rel="stylesheet" href="../cabecera.css?v=7"><script src="../acceso.js?v=23"></script><script src="../medallas.js?v=1"></script><script src="../arbol.js?v=1"></script>
 <style>
 /* Panel del alumno «Mi progreso» (pensado para el móvil): medallas por tema, resumen, historial de tests y accesos */
 .wrap{max-width:560px}
@@ -41,6 +41,7 @@ details.acc ul{margin:4px 0 8px;padding-left:18px;font-size:15px;color:var(--sof
 <div class="wrap" id="app"><p class="carga">Cargando tu progreso…</p></div>
 <script>
 {
+document.head.insertAdjacentHTML('beforeend','<style>'+ARBOL_CSS+'</style>');
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const f2=n=>n<10?'0'+n:''+n;
@@ -66,7 +67,7 @@ function pinta(){
     return `<div class="test${t.modo==='Recompensa'?' rec':''}"><div class="l1"><span>${fecha(t.f,1)}</span><span class="modo ${mo}">${esc(t.modo)}</span></div>
     <div class="l2"><span>${esc(t.tema)} · ${t.a} de ${t.n}${t.resp<t.n?` <small>(sin terminar)</small>`:''}</span><b>${pc(t.pc)}${t.medalla&&EMO[t.medalla]?' '+EMO[t.medalla]:''}</b></div>
     <div class="tm">Temáticas: ${esc(t.tematicas||'—')}</div></div>`}).join('')+(ts.length>VER?`<button class="mas" id="mas">Ver más (${ts.length-VER})</button>`:''):'<p class="carga">Aún no has hecho ningún test.</p>');
-  h+=`<h3>Mis accesos</h3><details class="acc"><summary>Últimos ${Math.min(D.accesos.length,60)} accesos</summary><ul>${D.accesos.map(a=>`<li>${fecha(a,1)}</li>`).join('')}</ul></details>`;
+  h+=`<h3>Mis accesos (${D.accesos.length})</h3>`+arbolAccesos(D.accesos);
   $('app').innerHTML=`<p class="sub" style="margin-top:4px">${esc(String(D.alumno||'').split(',').reverse().join(' ').trim())}${D.grupo?' · '+esc(D.grupo):''}</p>`+h;
 }
 function carga(){

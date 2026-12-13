@@ -111,6 +111,9 @@
     // Todos: enlace a «Mi progreso» (medallas, tests y accesos), salvo en esa misma página
     const enMiProgreso = /\/mi-progreso\/(index\.html)?$/.test(location.pathname);
     const prog = enMiProgreso ? '' : '<a class="acc-prog" href="' + esc(WEB + 'mi-progreso/') + '" title="Mi progreso">🏅<span> Mi progreso</span></a>';
+    // 🏠 Vuelta a la portada (los temas), en todas las páginas menos la propia portada
+    const enPortada = /\/MatematicasI\/(index\.html)?$/.test(location.pathname);
+    const casa = enPortada ? '' : '<a class="acc-home" href="' + esc(WEB) + '" title="Temas (inicio)" aria-label="Temas (inicio)">🏠</a>';
     const html = '<span>Hola, ' + esc(SESION.nombre || SESION.email) + (SESION.grupo ? '<span class="grp"> · ' + esc(SESION.grupo) + '</span>' : '') + '</span><span class="acc-bot">' + prog + panel + '<button type="button">Salir</button></span>';
     const u = $('#cab-usr');   // si la página tiene cabecera, el saludo va en ella
     if (u) { u.innerHTML = html; u.querySelector('button').onclick = salir; return; }

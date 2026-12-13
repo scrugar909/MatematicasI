@@ -25,3 +25,4 @@
 #cab-usr .acc-panel{font-size:13px;padding:2px 10px;border-radius:8px;border:1px solid #1f4fd1;background:#1f4fd1;color:#fff;text-decoration:none;white-space:nowrap}
 #cab-usr .acc-prog{font-size:13px;padding:2px 10px;border-radius:8px;border:1px solid #e0a400;background:#fff8e1;color:#5a4200;text-decoration:none;white-space:nowrap}
 @media (max-width:480px){#cab-usr .acc-prog span,#cab-usr .acc-panel span{display:none}}
+#cab-usr .acc-home{font-size:13px;padding:2px 8px;border-radius:8px;border:1px solid var(--line,#d4dceb);background:var(--card,#fff);text-decoration:none}
