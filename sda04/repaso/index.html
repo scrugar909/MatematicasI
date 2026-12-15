@@ -169,10 +169,10 @@ header p{margin:0 0 16px;color:var(--soft);max-width:62ch}
 {
 const R={facil:'Descarte rápido',media:'Cae sabiendo el concepto',fina:'La duda fina',ok:'Correcta'};
 // Apartados del tema (separadores del panel) y nombres cortos para las filas del panel
-const B={'1':'Vectores en el plano','2':'Producto escalar'};
-const C={'1.1':'Fijo, libre y opuesto','1.2':'Coordenadas','1.3':'Operaciones con vectores','1.4':'Combinación lineal y bases','2.1':'Definición y signo','2.2':'Con coordenadas','2.3':'Módulo, ángulo y perpendiculares','2.4':'Proyección'};
+const B={'1':'Vectores en el plano','2':'Producto escalar','3':'Puntos y vectores en el plano'};
+const C={'1.1':'Fijo, libre y opuesto','1.2':'Coordenadas','1.3':'Operaciones con vectores','1.4':'Combinación lineal y bases','2.1':'Definición y signo','2.2':'Con coordenadas','2.3':'Módulo, ángulo y perpendiculares','2.4':'Proyección','3.1':'Puntos alineados','3.2':'Punto medio y simétrico'};
 let ABIERTO={'1':true};   // bloques desplegados
-const S={'1.1':'Vector fijo, vector libre y vector opuesto','1.2':'Coordenadas: extremo menos origen','1.3':'Sumar, restar y multiplicar por un número','1.4':'Combinación lineal y bases','2.1':'Producto escalar: definición y signo','2.2':'Producto escalar con coordenadas','2.3':'Módulo, ángulo y vectores perpendiculares','2.4':'Proyección de un vector sobre otro'};
+const S={'1.1':'Vector fijo, vector libre y vector opuesto','1.2':'Coordenadas: extremo menos origen','1.3':'Sumar, restar y multiplicar por un número','1.4':'Combinación lineal y bases','2.1':'Producto escalar: definición y signo','2.2':'Producto escalar con coordenadas','2.3':'Módulo, ángulo y vectores perpendiculares','2.4':'Proyección de un vector sobre otro','3.1':'Puntos alineados','3.2':'Punto medio y punto simétrico'};
 // Enunciado: {{...}} marca las palabras clave que resalta la pista de lectura.
 const Q=[
 {s:'1.1',fig:'eq',q:String.raw`Dos vectores fijos, $\vec{AB}$ y $\vec{CD}$, {{representan el mismo vector libre}} cuando...`,
@@ -378,7 +378,67 @@ tip:'La proyección tiene el mismo signo que el producto escalar. ¿Qué dice es
 {t:String.raw`Los vectores $\vec u$ y $\vec v$ forman un ángulo obtuso.`,r:'ok',e:String.raw`$\text{proy}=|\vec u|\cos\alpha<0\iff\cos\alpha<0$.`},
 {t:String.raw`Los vectores $\vec u$ y $\vec v$ tienen la misma dirección y sentidos opuestos.`,r:'fina',e:'Es un caso posible (180°), pero no el único: cualquier ángulo obtuso da proyección negativa.'},
 {t:String.raw`$|\vec u|<|\vec v|$`,r:'media',e:'El signo no depende de qué módulo es mayor.'},
-{t:'No puede ser: una proyección es una longitud.',r:'facil',e:'La proyección lleva signo; su valor absoluto es la longitud de la sombra.'}]}
+{t:'No puede ser: una proyección es una longitud.',r:'facil',e:'La proyección lleva signo; su valor absoluto es la longitud de la sombra.'}]},
+{s:'2.4',fig:'sombraV',q:String.raw`En la figura, ¿qué representa {{el segmento verde}}?`,
+tip:'Fíjate sobre qué vector está el segmento verde y desde qué extremo baja la línea discontinua.',o:[
+{t:String.raw`La proyección de $\vec u$ sobre $\vec v$.`,r:'ok',e:String.raw`El segmento verde está sobre la dirección de $\vec v$: es la sombra de $\vec u$ sobre $\vec v$.`},
+{t:String.raw`La proyección de $\vec v$ sobre $\vec u$.`,r:'fina',e:String.raw`Al revés: la sombra cae sobre el vector sobre el que se proyecta, y aquí está sobre $\vec v$.`},
+{t:String.raw`El producto escalar $\vec u\cdot\vec v$.`,r:'media',e:String.raw`La proyección no es el producto escalar: $\vec u\cdot\vec v=|\vec v|\cdot\text{proy}$, así que solo coinciden si $|\vec v|=1$.`},
+{t:String.raw`El vector $\vec v$.`,r:'facil',e:String.raw`$\vec v$ es la flecha completa; el segmento verde es solo la sombra de $\vec u$.`}]},
+{s:'2.4',fig:'sombraU',q:String.raw`En la figura, ¿qué representa {{el segmento verde}}?`,
+tip:'Fíjate sobre qué vector está el segmento verde y desde qué extremo baja la línea discontinua.',o:[
+{t:String.raw`La proyección de $\vec v$ sobre $\vec u$.`,r:'ok',e:String.raw`La perpendicular baja desde el extremo de $\vec v$ y la sombra cae sobre la recta de $\vec u$. Cae hacia atrás porque el ángulo es obtuso: la proyección es negativa.`},
+{t:String.raw`La proyección de $\vec u$ sobre $\vec v$.`,r:'fina',e:String.raw`Al revés: la sombra está sobre la recta de $\vec u$, así que es la proyección de $\vec v$ sobre $\vec u$.`},
+{t:String.raw`El producto escalar $\vec u\cdot\vec v$.`,r:'media',e:String.raw`La proyección no es el producto escalar: $\vec u\cdot\vec v=|\vec u|\cdot\text{proy}$, así que solo coinciden si $|\vec u|=1$.`},
+{t:String.raw`El vector $\vec u$.`,r:'facil',e:String.raw`$\vec u$ es la flecha completa; el segmento verde es solo la sombra de $\vec v$.`}]},
+{s:'2.4',q:String.raw`Dados $\vec u=(2,1)$ y $\vec v=(3,4)$, ¿qué cociente da {{la proyección de $\vec u$ sobre $\vec v$}}?`,
+tip:'Arriba va el producto escalar. ¿Y abajo? Piensa sobre qué vector cae la sombra.',o:[
+{t:String.raw`$\dfrac{10}{5}$`,r:'ok',e:String.raw`$\text{proy}_{\vec v}\,\vec u=\dfrac{\vec u\cdot\vec v}{|\vec v|}$, con $\vec u\cdot\vec v=2\cdot3+1\cdot4=10$ y $|\vec v|=\sqrt{9+16}=5$.`},
+{t:String.raw`$\dfrac{11}{5}$`,r:'fina',e:String.raw`El denominador es correcto, pero el producto escalar se ha hecho cruzado: $2\cdot4+1\cdot3=11$. Hay que multiplicar primera por primera y segunda por segunda.`},
+{t:String.raw`$\dfrac{10}{\sqrt5}$`,r:'media',e:String.raw`Se ha dividido entre $|\vec u|=\sqrt5$: eso es la proyección de $\vec v$ sobre $\vec u$.`},
+{t:String.raw`$\dfrac{(6,4)}{5}$`,r:'facil',e:String.raw`La proyección es un número; el producto escalar no se queda en un vector $(6,4)$, hay que sumar: $6+4$.`}]},
+{s:'2.4',q:String.raw`Con $\vec u=(2,1)$ y $\vec v=(3,4)$, la proyección de $\vec u$ sobre $\vec v$ vale 2. ¿Qué cálculo da {{el vector proyección}} de $\vec u$ sobre $\vec v$?`,
+tip:String.raw`La proyección ya te da la longitud de la sombra. Falta darle la dirección de $\vec v$ sin cambiar esa longitud.`,o:[
+{t:String.raw`$2\cdot\dfrac{(3,4)}{5}$`,r:'ok',e:String.raw`$\dfrac{(3,4)}{5}=\dfrac{\vec v}{|\vec v|}$ es el unitario de $\vec v$; al multiplicarlo por la proyección se obtiene $\left(\frac65,\frac85\right)$.`},
+{t:String.raw`$2\cdot\dfrac{(2,1)}{\sqrt5}$`,r:'fina',e:String.raw`$\dfrac{(2,1)}{\sqrt5}=\dfrac{\vec u}{|\vec u|}$ es el unitario de $\vec u$. La sombra cae sobre $\vec v$, así que hay que usar el unitario de $\vec v$.`},
+{t:String.raw`$2\cdot(3,4)$`,r:'media',e:String.raw`Falta hacer unitario $\vec v$: así el vector sale 5 veces más largo que la sombra.`},
+{t:String.raw`$2+\dfrac{(3,4)}{5}$`,r:'facil',e:'No se puede sumar un número y un vector: la proyección multiplica al unitario.'}]},
+{s:'2.4',q:String.raw`El vector proyección de $\vec u$ sobre $\vec v$ es $\vec p=\dfrac{\vec u\cdot\vec v}{|\vec v|}\cdot\dfrac{\vec v}{|\vec v|}=\dfrac{\vec u\cdot\vec v}{|\vec v|^2}\,\vec v$.<br>¿Qué {{pasos}} hay dentro de esta fórmula?`,
+tip:'Lee la fórmula por partes: ¿qué es la primera fracción, un número o un vector? ¿Y la segunda?',o:[
+{t:String.raw`1. Sacar la proyección.<br>2. Calcular el vector unitario de $\vec v$.<br>3. Multiplicar 1 y 2.`,r:'ok',e:String.raw`La proyección da la longitud de la sombra, el unitario de $\vec v$ da su dirección y el producto da el vector.`},
+{t:String.raw`1. Sacar la proyección.<br>2. Calcular el vector unitario de $\vec u$.<br>3. Multiplicar 1 y 2.`,r:'fina',e:String.raw`La sombra cae sobre $\vec v$, así que la dirección es la de $\vec v$, no la de $\vec u$.`},
+{t:String.raw`1. Calcular $\vec u\cdot\vec v$.<br>2. Calcular el vector unitario de $\vec v$.<br>3. Multiplicar 1 y 2.`,r:'media',e:String.raw`El producto escalar no es la proyección: falta dividirlo entre $|\vec v|$.`},
+{t:String.raw`1. Sacar la proyección.<br>2. Calcular el vector unitario de $\vec v$.<br>3. Sumar 1 y 2.`,r:'facil',e:'No se puede sumar un número y un vector: hay que multiplicar.'}]},
+{s:'3.1',fig:'alin',q:String.raw`Dados tres puntos $A$, $B$ y $C$, ¿qué {{método}} se sigue para ver si están alineados?`,
+tip:'Piensa en los vectores que van de un punto al siguiente. ¿Qué tiene que pasarles para que los tres puntos estén en la misma recta?',o:[
+{t:String.raw`Se calculan $\vec{AB}$ y $\vec{BC}$ y se comprueba si son paralelos (coordenadas proporcionales).`,r:'ok',e:String.raw`Si son paralelos tienen la misma dirección, y como comparten el punto $B$, los tres puntos están en la misma recta.`},
+{t:String.raw`Se calculan $\vec{AB}$ y $\vec{BC}$ y se comprueba si son iguales.`,r:'fina',e:String.raw`Si son iguales, sí están alineados ($B$ es el punto medio), pero no hace falta tanto: basta con que sean paralelos.`},
+{t:String.raw`Se calculan $\vec{AB}$ y $\vec{BC}$ y se comprueba si su producto escalar es 0.`,r:'media',e:'El producto escalar nulo indica que son perpendiculares, no que estén alineados.'},
+{t:String.raw`Se suman las coordenadas de $A$ y $B$ y se comprueba si da $C$.`,r:'facil',e:'Sumar puntos no tiene sentido aquí: la alineación se estudia con los vectores entre ellos.'}]},
+{s:'3.1',q:String.raw`Dados $A(0,1)$, $B(1,3)$ y $C(3,m)$, ¿qué {{ecuación}} permite calcular $m$ para que estén alineados?`,
+tip:String.raw`Escribe $\vec{AB}$ y $\vec{BC}$ como «extremo menos origen». ¿Qué relación tiene que haber entre sus coordenadas?`,o:[
+{t:String.raw`$\dfrac{1-0}{3-1}=\dfrac{3-1}{m-3}$`,r:'ok',e:String.raw`$\vec{AB}=(1-0,\,3-1)=(1,2)$ y $\vec{BC}=(3-1,\,m-3)=(2,m-3)$ deben ser proporcionales: $\frac12=\frac{2}{m-3}\implies m=7$.`},
+{t:String.raw`$\dfrac{1-0}{3-1}=\dfrac{3-1}{3-m}$`,r:'fina',e:String.raw`La segunda coordenada de $\vec{BC}$ está restada al revés: es $m-3$ (extremo menos origen), no $3-m$. Saldría $m=-1$.`},
+{t:String.raw`$\dfrac{1-0}{3-1}=\dfrac{m-3}{3-1}$`,r:'media',e:String.raw`La $m$ está mal colocada: hay que comparar primeras coordenadas entre sí y segundas entre sí. Saldría $m=4$.`},
+{t:String.raw`$\dfrac{0}{1}=\dfrac{1}{3}=\dfrac{3}{m}$`,r:'facil',e:'Se han usado las coordenadas de los puntos, no las de los vectores AB y BC.'}]},
+{s:'3.2',fig:'medio',q:String.raw`¿Qué cálculo da {{el punto medio}} del segmento de extremos $A(2,6)$ y $B(4,-2)$?`,
+tip:'El punto medio está a mitad de camino entre los dos extremos. ¿Qué operación haces para calcular una media?',o:[
+{t:String.raw`$\left(\dfrac{2+4}{2},\,\dfrac{6+(-2)}{2}\right)$`,r:'ok',e:String.raw`Cada coordenada del punto medio es la media de las de los extremos: $M=(3,2)$.`},
+{t:String.raw`$\left(\dfrac{4-2}{2},\,\dfrac{-2-6}{2}\right)$`,r:'fina',e:String.raw`Eso es $\frac12\vec{AB}$, un vector, no un punto. Faltaría sumárselo a $A$: $M=A+\frac12\vec{AB}$.`},
+{t:String.raw`$\left(\dfrac{2+4}{2},\,\dfrac{6+2}{2}\right)$`,r:'media',e:String.raw`Se ha perdido el signo de $-2$: la segunda coordenada es $\frac{6+(-2)}{2}=2$, no $4$.`},
+{t:String.raw`$\big(4-2,\;-2-6\big)$`,r:'facil',e:String.raw`Ese es el vector $\vec{AB}$, no un punto del segmento.`}]},
+{s:'3.2',fig:'extremo',q:String.raw`$M(4,5)$ es el punto medio del segmento $AB$ y $A(1,3)$. ¿Cuál es {{el extremo $B$}}?`,
+tip:String.raw`$M$ está justo en el centro: para llegar a $B$ hay que avanzar desde $M$ lo mismo que se avanzó de $A$ a $M$.`,o:[
+{t:'(7, 7)',r:'ok',e:String.raw`De $M=\frac{A+B}{2}$ se despeja $B=2M-A=(7,7)$. Comprobación: el punto medio de $(1,3)$ y $(7,7)$ es $(4,5)$.`},
+{t:'(−2, 1)',r:'fina',e:String.raw`Se han cambiado los papeles: es $2A-M$, el simétrico de $M$ respecto de $A$. El que se duplica es el punto medio: $B=2M-A$.`},
+{t:String.raw`$\left(\frac52,4\right)$`,r:'media',e:String.raw`Eso es el punto medio de $A$ y $M$, $\left(\frac{1+4}{2},\frac{3+5}{2}\right)$, que queda entre ellos; $B$ está al otro lado de $M$.`},
+{t:'(3, 2)',r:'facil',e:String.raw`Ese es el vector $\vec{AM}$, no el punto $B$: habría que sumárselo a $M$.`}]},
+{s:'3.2',fig:'sime',q:String.raw`¿Cuál es {{el simétrico}} de $A(1,2)$ respecto del punto $M(3,5)$?`,
+tip:String.raw`¿Qué papel tiene $M$ en el segmento que une $A$ con su simétrico $A'$?`,o:[
+{t:'(5, 8)',r:'ok',e:String.raw`$M$ es el punto medio de $A$ y $A'$, así que $A'=2M-A=(6,10)-(1,2)=(5,8)$.`},
+{t:'(−1, −1)',r:'fina',e:String.raw`Se han cambiado los papeles: es $2A-M$, el simétrico de $M$ respecto de $A$. El que se duplica es el centro de simetría: $A'=2M-A$.`},
+{t:String.raw`$\left(2,\frac72\right)$`,r:'media',e:String.raw`Ese es el punto medio entre $A$ y $M$; el simétrico está al otro lado de $M$, a la misma distancia.`},
+{t:'(−1, −2)',r:'facil',e:'Ese es el simétrico respecto del origen, no respecto de M.'}]}
 ];
 
 const F={
@@ -440,6 +500,45 @@ F.ang45=G({u:52,r:[-1,2,-1,2],al:'Vectores u = (1, 1) y v = (0, 1) desde el orig
 F.ang135=G({u:52,r:[-2,2,-1,2],al:'Vectores u = (1, 1) y v = (−1, 0) desde el origen',it:[
 {v:[[0,0],[1,1]]},{v:[[0,0],[-1,0]]},{t:[1.2,0.95],s:'u',it:1,fs:18},{t:[-1,-0.3],s:'v',it:1,fs:18},
 {arc:[0.45,45,180],sol:1},{t:[0.05,0.72],s:'135°',sol:1,red:1,fs:14}]});
+Object.assign(F,{sime:`<svg viewBox="0 0 320 190" role="img" aria-label="Punto A(1,2), punto M(3,5) y el simétrico A' desconocido, alineados"><g stroke="var(--soft)" stroke-width="1.2"><line x1="30" y1="175" x2="305" y2="175"/><line x1="40" y1="12" x2="40" y2="185"/></g>
+<g font-size="12" fill="var(--soft)"><text x="296" y="189">x</text><text x="46" y="20">y</text><text x="28" y="189">O</text></g>
+<line x1="80" y1="139" x2="240" y2="31" stroke="currentColor" stroke-width="2.6"/>
+<circle cx="160" cy="85" r="5.5" fill="var(--blue,#1f4fd1)"/>
+<circle cx="80" cy="139" r="5.5" fill="var(--red)"/><circle cx="240" cy="31" r="5.5" fill="#fff" stroke="var(--red)" stroke-width="2.5"/>
+<g font-size="16" font-weight="700" fill="currentColor"><text x="58" y="163">A(1, 2)</text><text x="172" y="96">M(3, 5)</text><text x="200" y="20">A′(?, ?)</text></g></svg>`,
+extremo:`<svg viewBox="0 0 320 190" role="img" aria-label="Segmento AB con A(1,3), punto medio M(4,5) y el extremo B desconocido"><g stroke="var(--soft)" stroke-width="1.2"><line x1="30" y1="170" x2="305" y2="170"/><line x1="40" y1="12" x2="40" y2="180"/></g>
+<g font-size="12" fill="var(--soft)"><text x="296" y="185">x</text><text x="46" y="20">y</text><text x="28" y="184">O</text></g>
+<line x1="70" y1="113" x2="250" y2="37" stroke="currentColor" stroke-width="2.6"/>
+<circle cx="160" cy="75" r="5.5" fill="var(--blue,#1f4fd1)"/>
+<circle cx="70" cy="113" r="5.5" fill="var(--red)"/><circle cx="250" cy="37" r="5.5" fill="#fff" stroke="var(--red)" stroke-width="2.5"/>
+<g font-size="16" font-weight="700" fill="currentColor"><text x="48" y="138">A(1, 3)</text><text x="150" y="100">M(4, 5)</text><text x="222" y="24">B(?, ?)</text></g></svg>`,
+medio:`<svg viewBox="0 0 320 190" role="img" aria-label="Segmento de extremos A(2,6) y B(4,-2) con su punto medio M"><g stroke="var(--soft)" stroke-width="1.2"><line x1="30" y1="132" x2="300" y2="132"/><line x1="40" y1="12" x2="40" y2="182"/></g>
+<g font-size="12" fill="var(--soft)"><text x="292" y="148">x</text><text x="46" y="20">y</text><text x="30" y="146">O</text></g>
+<line x1="100" y1="36" x2="160" y2="164" stroke="currentColor" stroke-width="2.6"/>
+<g stroke="currentColor" stroke-width="2"><line x1="108" y1="72" x2="122" y2="65"/><line x1="138" y1="135" x2="152" y2="128"/></g>
+<circle cx="130" cy="100" r="5.5" fill="#fff" stroke="var(--blue,#1f4fd1)" stroke-width="2.5"/>
+<g fill="var(--red)"><circle cx="100" cy="36" r="5.5"/><circle cx="160" cy="164" r="5.5"/></g>
+<g font-size="16" font-weight="700" fill="currentColor"><text x="110" y="34">A(2, 6)</text><text x="170" y="170">B(4, −2)</text><text x="142" y="104">M(?, ?)</text></g></svg>`,
+alin:`<svg viewBox="0 0 320 180" role="img" aria-label="Tres puntos A, B y C en una misma recta, con los vectores AB y BC"><defs><marker id="al" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+<line x1="15" y1="165.8" x2="310" y2="33" stroke="var(--soft)" stroke-width="1.5" stroke-dasharray="5 5"/>
+<g stroke="currentColor" stroke-width="2.8"><line x1="50" y1="150" x2="146.4" y2="106.6" marker-end="url(#al)"/><line x1="150" y1="105" x2="276.4" y2="48.1" marker-end="url(#al)"/></g>
+<g fill="var(--red)"><circle cx="50" cy="150" r="5.5"/><circle cx="150" cy="105" r="5.5"/><circle cx="280" cy="46.5" r="5.5"/></g>
+<g font-size="17" font-weight="700" fill="currentColor"><text x="40" y="174">A</text><text x="146" y="130">B</text><text x="282" y="72">C</text></g>
+<g font-size="16" font-style="italic" fill="currentColor"><text x="74" y="112">AB</text><text x="196" y="66">BC</text></g>
+<g stroke="currentColor" stroke-width="1.3"><path d="M74,97H96M92,94L96.5,97L92,100" fill="none"/><path d="M196,51H218M214,48L218.5,51L214,54" fill="none"/></g></svg>`,
+sombraV:`<svg viewBox="0 0 320 190" role="img" aria-label="Vectores u y v con el mismo origen, inclinados; un segmento verde sobre v"><defs><marker id="sv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+<line x1="159.6" y1="34.6" x2="185.6" y2="131.3" stroke="var(--soft)" stroke-width="1.6" stroke-dasharray="5 5"/><path d="M175.9,133.9L173.3,124.2L183,121.6" fill="none" stroke="var(--soft)" stroke-width="1.4"/>
+<line x1="60" y1="165" x2="185.6" y2="131.3" stroke="#1f9d55" stroke-width="7" stroke-linecap="round" opacity=".85"/>
+<g stroke="currentColor" stroke-width="2.8"><line x1="60" y1="165" x2="280.3" y2="105.9" marker-end="url(#sv)"/><line x1="60" y1="165" x2="158.4" y2="36.2" marker-end="url(#sv)"/></g>
+<circle cx="60" cy="165" r="4" fill="currentColor"/>
+<g font-size="19" font-weight="700" font-style="italic" fill="currentColor"><text x="262" y="132">v</text><text x="86" y="94">u</text></g></svg>`,
+sombraU:`<svg viewBox="0 0 320 190" role="img" aria-label="Vectores u y v con el mismo origen formando un ángulo obtuso; un segmento verde sobre la recta de u, hacia atrás"><defs><marker id="su" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+<line x1="160" y1="130" x2="75" y2="179" stroke="var(--soft)" stroke-width="1.5" stroke-dasharray="5 5"/>
+<line x1="42.2" y1="75" x2="95.4" y2="167.3" stroke="var(--soft)" stroke-width="1.6" stroke-dasharray="5 5"/><path d="M104.1,162.3L99.1,153.6L90.4,158.6" fill="none" stroke="var(--soft)" stroke-width="1.4"/>
+<line x1="160" y1="130" x2="95.4" y2="167.3" stroke="#1f9d55" stroke-width="7" stroke-linecap="round" opacity=".85"/>
+<g stroke="currentColor" stroke-width="2.8"><line x1="160" y1="130" x2="279.5" y2="61" marker-end="url(#su)"/><line x1="160" y1="130" x2="44" y2="75.8" marker-end="url(#su)"/></g>
+<circle cx="160" cy="130" r="4" fill="currentColor"/>
+<g font-size="19" font-weight="700" font-style="italic" fill="currentColor"><text x="258" y="52">u</text><text x="26" y="70">v</text></g></svg>`});
 F.proy=`<svg viewBox="0 0 320 180" role="img" aria-label="Vectores u y v con el mismo origen formando un ángulo obtuso"><defs><marker id="pk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
 <line class="sol" x1="20" y1="130" x2="150" y2="130" stroke="var(--soft)" stroke-width="1.5" stroke-dasharray="5 5"/>
 <line class="sol" x1="80" y1="40" x2="80" y2="130" stroke="var(--red)" stroke-width="1.6" stroke-dasharray="4 4"/>
