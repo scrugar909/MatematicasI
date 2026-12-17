@@ -581,7 +581,7 @@ function premios(){
   const pz=$('med-plazo');if(pz)pz.textContent=e&&e.ok&&e.apertura?`Este tema está abierto para recompensas del ${fecha(e.apertura)} al ${fecha(e.cierre)}.`:'';
 }
 // Contenido del tema (apartado:nº de preguntas) para el script: así el panel conoce los apartados y el total
-const CONT=(()=>{const o={};Q.forEach(q=>o[q.s]=(o[q.s]||0)+1);return Object.keys(o).map(k=>k+':'+o[k]).join(';')})();
+const CONT=(()=>{const o={};Q.forEach(q=>o[q.s]=(o[q.s]||0)+1);const s={};Object.keys(o).forEach(k=>s[k]=[S[k]||C[k]||k,o[k]]);const bq={};Object.keys(s).forEach(k=>{const x=k.split('.')[0];if(B[x])bq[x]=B[x]});return JSON.stringify({b:bq,s:s})})();
 let APARTADOS=null;   // apartados que ha marcado el profesor del grupo (null = todos)
 function restringe(aps){
   APARTADOS=aps;
