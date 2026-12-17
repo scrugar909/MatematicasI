@@ -30,6 +30,7 @@ document.addEventListener('mates:sesion',()=>{
   if(!(window.MatesI&&MatesI.sesion()))return;
   MatesI.post('estado',{tema:TEMA,titulo:TITULO}).then(e=>{
     if(!e||!e.ok)return;
+    if(e.visible===false){document.querySelectorAll('a[href*="repaso"]').forEach(x=>x.hidden=true);box.innerHTML='<div class="tx"><b>Repaso no disponible</b><p>Tu profesor/a todavía no ha abierto el repaso de este tema para tu grupo.</p></div>';box.hidden=false;return}
     box.innerHTML=medallaSVG(e.medalla||null,76)+'<div class="tx">'+(e.medalla?'<b>Medalla de '+e.medalla.toLowerCase()+'</b><p>'+pc(e.mejorPc)+' · +'+String(e.premio).replace('.',',')+' en el examen</p>':'<b>'+(e.intentos?'Aún sin medalla ('+pc(e.mejorPc)+')':'Aún sin medalla')+'</b><p>Consíguela en el modo recompensa del repaso.</p>')+
       '<p>'+(e.abierto?(e.hoyHecho?'Ya has hecho tu intento de hoy. ':'Hoy tienes 1 intento. ')+'Abierto hasta el '+dia(e.cierre)+'.':'Recompensas cerradas.')+' <a href="../mi-progreso/">Mi progreso</a></p></div>';
     box.hidden=false;

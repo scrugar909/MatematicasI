@@ -77,6 +77,7 @@ document.addEventListener('mates:sesion',()=>{
   const abiertos=[];
   Promise.all([...document.querySelectorAll('.item[data-tema]')].map(a=>
     MatesI.post('estado',{tema:a.dataset.tema,titulo:a.dataset.titulo}).then(e=>{
+      if(e&&e.ok&&e.visible===false){a.hidden=true;return}   // el profesor del grupo tiene oculto este repaso
       if(!e||!e.ok||!e.abierto||a.querySelector('.rec'))return;
       const hasta=e.cierre.split('-').reverse().join('/');
       abiertos.push('<b>'+a.dataset.titulo+'</b>: hasta el '+hasta);
