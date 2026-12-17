@@ -580,11 +580,21 @@ function premios(){
   box.innerHTML=html;
   const pz=$('med-plazo');if(pz)pz.textContent=e&&e.ok&&e.apertura?`Este tema está abierto para recompensas del ${fecha(e.apertura)} al ${fecha(e.cierre)}.`:'';
 }
+// Contenido del tema (apartado:nº de preguntas) para el script: así el panel conoce los apartados y el total
+const CONT=(()=>{const o={};Q.forEach(q=>o[q.s]=(o[q.s]||0)+1);return Object.keys(o).map(k=>k+':'+o[k]).join(';')})();
+let APARTADOS=null;   // apartados que ha marcado el profesor del grupo (null = todos)
+function restringe(aps){
+  APARTADOS=aps;
+  for(let k=Q.length-1;k>=0;k--)if(!aps.includes(Q[k].s))Q.splice(k,1);
+  sel=new Set([...sel].filter(k=>aps.includes(k)));
+  filtros();
+}
 function cargaEstado(){
   if(!(window.MatesI&&MatesI.sesion())){premios();return}
   ESTADO=null;premios();
-  MatesI.post('estado',{tema:TEMA,titulo:TITULO,preguntas:Q.length}).then(r=>{ESTADO=r;premios();
-    // Al entrar en el repaso, la ayuda de las medallas se abre sola (una vez por sesión) si el tema tiene recompensas abiertas
+  MatesI.post('estado',{tema:TEMA,titulo:TITULO,preguntas:Q.length,contenido:CONT}).then(r=>{
+    if(r&&r.ok&&Array.isArray(r.apartados)&&r.apartados.length&&!APARTADOS)restringe(r.apartados);
+    ESTADO=r;premios();
   });
 }
 document.addEventListener('mates:sesion',cargaEstado);
@@ -594,7 +604,7 @@ function enviaTest(){
 }
 async function empezarRecompensa(){
   const b=$('rec-go');if(b){b.disabled=true;b.textContent='Preparando tu intento…'}
-  const r=await MatesI.post('recompensa',{tema:TEMA,titulo:TITULO,preguntas:Q.length,tematicas:'Todas'});
+  const r=await MatesI.post('recompensa',{tema:TEMA,titulo:TITULO,preguntas:Q.length,contenido:CONT,tematicas:APARTADOS?APARTADOS.join(', '):'Todas'});
   if(!r.ok){ESTADO=Object.assign({},ESTADO||{},{ok:true});premios();$('premios').insertAdjacentHTML('beforeend',`<p><b>${esc(r.motivo||'No se ha podido empezar.')}</b></p>`);return}
   sel=new Set(Object.keys(S).filter(k=>Q.some(q=>q.s===k)));filtros();
   empezar(Q,'Recompensa',r.test);
